@@ -262,6 +262,43 @@ function trackedEvents(page) {
   );
 }
 
+/**
+ * Messages sent while a reply is being written wait above the box, can be cancelled, and go out in order
+ * as each reply ends.
+ */
+async function queue(page, prefix) {
+  await page.goto(`${BASE}/`);
+  const box = page.getByRole("textbox", { name: "Message" }).filter({ visible: true }).first();
+  await box.fill("Write the whole numbers from 1 to 150, separated by commas. Nothing else.");
+  await send(page, box);
+  await page.waitForURL("**/chat/**");
+  await page.getByRole("button", { name: "Stop generating" }).waitFor();
+  for (const word of ["first", "dropped"]) {
+    await box.fill(`Reply with just the word: ${word}`);
+    await send(page, box);
+  }
+  const list = page.getByRole("list", { name: "Sends after the reply" });
+  const items = list.getByRole("listitem");
+  await items.nth(1).waitFor();
+  if ((await items.count()) !== 2 || (await box.inputValue()) !== "") throw new Error("queue: two messages not waiting, or box not cleared");
+  if ((await page.locator(".bg-bubble-user").count()) !== 1) throw new Error("queue: a queued message was sent early");
+  await shot(page, `${prefix}09-queued`);
+  await items.filter({ hasText: "dropped" }).getByRole("button", { name: "Don't send this message" }).click();
+  await list.waitFor({ state: "detached", timeout: 180_000 });
+  await page.locator(".bg-bubble-bot").nth(1).waitFor();
+  await page.getByRole("button", { name: "Stop generating" }).waitFor({ state: "hidden", timeout: 180_000 });
+  const asked = await page.locator(".bg-bubble-user").allInnerTexts();
+  const replies = await page.locator(".bg-bubble-bot").allInnerTexts();
+  if (asked.length !== 2 || asked[1].trim() !== "Reply with just the word: first" || replies.length !== 2) {
+    throw new Error(`queue: sent ${JSON.stringify(asked)}, replies ${replies.length}`);
+  }
+  if (!/first/i.test(replies[1]) || (await page.getByText("Something went wrong. Try again.").count())) {
+    throw new Error(`queue: reply to the queued message: ${JSON.stringify(replies[1].slice(0, 200))}`);
+  }
+  await shot(page, `${prefix}10-queue-sent`);
+  step(`${prefix}: messages sent during a reply wait in a queue; a cancelled one stays unsent, the other goes next: ${JSON.stringify(replies[1].trim().slice(0, 40))}`);
+}
+
 async function desktop(browser) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: "en-US" });
   const page = await ctx.newPage();
@@ -452,6 +489,8 @@ async function desktop(browser) {
     if (EXPECT_REPLY && !(/palace/i.test(reply) && /120[.,]?000/.test(reply))) throw new Error(`documents not read: ${reply}`);
     step("d: drag-and-drop .docx + picked .xlsx are read and answered from");
   }
+
+  await queue(page, "d");
 
   await page.goto(url);
   await page.getByRole("button", { name: /Switch profile/ }).first().click();
