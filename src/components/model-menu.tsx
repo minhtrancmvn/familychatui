@@ -8,7 +8,7 @@ import { ModelAvatar } from "@/components/avatars";
 import { useLang, useT } from "@/lib/i18n";
 import { useVisibleModels } from "@/lib/store";
 
-/** Searchable list of the models the family can see. */
+/** Searchable list of the models the family can see. Inside a Popover with `side`, the list shrinks to the room it has. */
 export function ModelMenu({
   selectedId,
   onSelect,
@@ -27,10 +27,14 @@ export function ModelMenu({
   const heading = title ?? t("models.choose");
 
   return (
-    <div role="menu" aria-label={heading} className="w-[min(20rem,calc(100vw-2rem))] rounded-2xl border border-border bg-surface p-1.5 shadow-xl">
-      <div className="px-2 pb-1 pt-1.5 text-xs font-medium text-muted">{heading}</div>
+    <div
+      role="menu"
+      aria-label={heading}
+      className="flex max-h-(--popover-room) w-[min(20rem,calc(100vw-2rem))] flex-col rounded-2xl border border-border bg-surface p-1.5 shadow-xl"
+    >
+      <div className="shrink-0 px-2 pb-1 pt-1.5 text-xs font-medium text-muted">{heading}</div>
       {models.length > 6 && (
-        <label className="mb-1 flex h-10 items-center gap-2 rounded-lg bg-surface-2 px-2.5">
+        <label className="mb-1 flex h-10 shrink-0 items-center gap-2 rounded-lg bg-surface-2 px-2.5">
           <Search className="size-4 text-muted" />
           <input
             value={query}
@@ -41,7 +45,7 @@ export function ModelMenu({
           />
         </label>
       )}
-      <ul className="max-h-72 overflow-y-auto">
+      <ul className="max-h-72 min-h-0 overflow-y-auto">
         {list.map((m) => (
           <li key={m.id}>
             <button
@@ -67,7 +71,7 @@ export function ModelMenu({
       </ul>
       <Link
         href="/models"
-        className="mt-1 flex min-h-11 items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-medium text-accent-text transition-colors hover:bg-surface-2"
+        className="mt-1 flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-medium text-accent-text transition-colors hover:bg-surface-2"
       >
         <Compass className="size-3.5" />
         {t("models.exploreAll")}

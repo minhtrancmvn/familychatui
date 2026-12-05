@@ -405,7 +405,8 @@ export function Composer({
           <Popover
             open={menuOpen}
             onOpenChange={setMenuOpen}
-            className="bottom-full left-0 mb-2"
+            side="top"
+            className="left-0"
             trigger={
               <button
                 type="button"
