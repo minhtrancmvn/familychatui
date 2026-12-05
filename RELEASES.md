@@ -2,6 +2,13 @@
 
 Every merge to `main` deploys automatically and gets an entry here, newest first. Versions follow `package.json`: new features bump the minor number, fixes the patch number.
 
+## 0.14.0 (2026-12-05)
+
+- **Send your next message while a reply is still coming.** Type it and press Enter (on a phone, tap the orange send button; Stop moves one step to the left). It waits above the message box and goes out by itself as soon as the reply ends. You can line up several; they go one at a time, in order.
+- **Changed your mind?** Tap the X next to a waiting message and it won't be sent.
+- **Need it sooner?** Tap Stop: the current reply ends and your waiting message goes right away.
+- Waiting messages live on this phone or computer only. If you close the app or reload the page before they go, they're dropped.
+
 ## 0.13.0 (2026-12-05)
 
 - **Two new GPT models: GPT-6.2 Sol and GPT-6.2 Astra.** They're the newest GPT models, and they show up in the model picker and Explore models right away. Both can search the web, look at photos you send and read very long documents.

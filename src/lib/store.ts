@@ -5,7 +5,18 @@ import { persist } from "zustand/middleware";
 import { api, ApiError, type GuessResult, guessResult, onAuthError } from "./api";
 import { LEGACY_STORAGE_KEYS, STORAGE_KEY } from "./config";
 import { DEFAULT_HIDDEN_MODEL_IDS, DEFAULT_MODEL_ID, MODELS } from "./models";
-import type { Chat, DeviceSettings, FamilySettings, Lang, Message, Profile, ProfileInput, Settings, Theme } from "./types";
+import type {
+  Chat,
+  DeviceSettings,
+  FamilySettings,
+  Lang,
+  Message,
+  Profile,
+  ProfileInput,
+  QueuedMessage,
+  Settings,
+  Theme,
+} from "./types";
 import { uid } from "./util";
 
 /**
@@ -23,6 +34,8 @@ interface AppState {
   profiles: Profile[];
   /** The active profile's chats. Messages are fetched when a chat is opened (`loaded`). */
   chats: Chat[];
+  /** Messages waiting for the reply before them to end, per chat, oldest first. This tab only (not saved). */
+  queued: Record<string, QueuedMessage[]>;
   settings: Settings;
 
   loadSession: () => Promise<void>;
@@ -56,6 +69,10 @@ interface AppState {
   setChatModel: (id: string, modelId: string) => void;
   addMessage: (chatId: string, message: Message) => void;
   patchMessage: (chatId: string, messageId: string, patch: Partial<Omit<Message, "id">>) => void;
+  queueMessage: (chatId: string, message: QueuedMessage) => void;
+  /** Takes the oldest queued message of a chat off the queue. */
+  takeQueued: (chatId: string) => QueuedMessage | undefined;
+  removeQueued: (chatId: string, id: string) => void;
 
   setDefaultModel: (modelId: string) => void;
   setModelHidden: (modelId: string, hidden: boolean) => void;
@@ -102,6 +119,13 @@ function mergeChats(current: Chat[], incoming: Chat[]): Chat[] {
   return [...unsent, ...merged];
 }
 
+function withoutKey<T>(record: Record<string, T>, key: string): Record<string, T> {
+  if (!(key in record)) return record;
+  const rest = { ...record };
+  delete rest[key];
+  return rest;
+}
+
 /** Logs failed background saves; the next session load brings the store back in line with the server. */
 function background(promise: Promise<unknown>) {
   promise.catch((err: unknown) => {
@@ -121,6 +145,7 @@ export const useAppStore = create<AppState>()(
       deviceLanguage: detectLanguage(),
       profiles: [],
       chats: [],
+      queued: {},
       settings: { ...DEFAULT_FAMILY, ...DEFAULT_DEVICE },
 
       loadSession: async () => {
@@ -151,7 +176,7 @@ export const useAppStore = create<AppState>()(
         return "ok";
       },
       lockDevice: () => {
-        set({ unlocked: false, activeProfileId: null, profiles: [], chats: [] });
+        set({ unlocked: false, activeProfileId: null, profiles: [], chats: [], queued: {} });
         background(api("/api/logout", { body: {} }));
       },
       setDeviceLanguage: (lang) => set({ deviceLanguage: lang }),
@@ -166,6 +191,7 @@ export const useAppStore = create<AppState>()(
         set((s) => ({
           activeProfileId: id,
           chats: result.chats,
+          queued: {},
           profiles: s.profiles.map((p) => (p.id === id ? result.profile : p)),
           deviceLanguage: result.profile.language,
         }));
@@ -180,7 +206,7 @@ export const useAppStore = create<AppState>()(
         }
       },
       leaveProfile: () => {
-        set({ activeProfileId: null, chats: [] });
+        set({ activeProfileId: null, chats: [], queued: {} });
         background(api("/api/session/profile", { body: { profileId: null } }));
       },
 
@@ -256,7 +282,7 @@ export const useAppStore = create<AppState>()(
         background(api(`/api/chats/${id}`, { method: "PATCH", body: { title } }));
       },
       deleteChat: (id) => {
-        set((s) => ({ chats: s.chats.filter((c) => c.id !== id) }));
+        set((s) => ({ chats: s.chats.filter((c) => c.id !== id), queued: withoutKey(s.queued, id) }));
         background(api(`/api/chats/${id}`, { method: "DELETE" }));
       },
       setPinned: (id, pinned) => {
@@ -294,6 +320,18 @@ export const useAppStore = create<AppState>()(
             messages: c.messages.map((m) => (m.id === messageId ? { ...m, ...patch } : m)),
           })),
         })),
+      queueMessage: (chatId, message) =>
+        set((s) => ({ queued: { ...s.queued, [chatId]: [...(s.queued[chatId] ?? []), message] } })),
+      takeQueued: (chatId) => {
+        const [next, ...rest] = get().queued[chatId] ?? [];
+        if (next) set((s) => ({ queued: rest.length ? { ...s.queued, [chatId]: rest } : withoutKey(s.queued, chatId) }));
+        return next;
+      },
+      removeQueued: (chatId, id) =>
+        set((s) => {
+          const rest = (s.queued[chatId] ?? []).filter((q) => q.id !== id);
+          return { queued: rest.length ? { ...s.queued, [chatId]: rest } : withoutKey(s.queued, chatId) };
+        }),
 
       setDefaultModel: (modelId) => {
         const { settings } = get();

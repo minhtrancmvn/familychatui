@@ -65,6 +65,14 @@ export interface OutgoingAttachment extends Attachment {
   data: string;
 }
 
+/** A message sent while a reply in the same chat was still being written. It goes out when that reply ends. */
+export interface QueuedMessage {
+  id: string;
+  text: string;
+  modelId: string;
+  attachments: OutgoingAttachment[];
+}
+
 export type MessageStatus = "streaming" | "done" | "stopped" | "error";
 
 export interface Source {

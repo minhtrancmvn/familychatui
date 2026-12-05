@@ -130,6 +130,8 @@ async function follow(
         });
         finished = true;
         report(event.status, event.error, Boolean(event.attachments?.length));
+        // Done, stopped or failed: the chat is free (the server lets go of it before saying so).
+        sendQueued(chatId);
         break;
       }
       case "title":
@@ -151,6 +153,7 @@ async function follow(
           const error = err.code === "busy" ? "Another reply is still being written." : err.code;
           patch({ status: "error", error });
           report("error", error);
+          sendQueued(chatId);
           return;
         }
         await readEvents(res, onEvent);
@@ -161,6 +164,7 @@ async function follow(
       if (attempt >= MAX_RECONNECTS) {
         patch({ status: "error", error: "Lost the connection to the server." });
         report("error", "Lost the connection to the server.");
+        sendQueued(chatId);
         return;
       }
       reconnects += 1;
@@ -184,9 +188,31 @@ function post(path: string, body: unknown) {
     });
 }
 
+function isWriting(chatId: string): boolean {
+  const chat = useAppStore.getState().chats.find((c) => c.id === chatId);
+  return Boolean(chat?.messages.some((m) => m.status === "streaming"));
+}
+
+/** Sends the oldest queued message of a chat, unless a reply is still being written there. */
+function sendQueued(chatId: string) {
+  const state = useAppStore.getState();
+  if (!state.chats.some((c) => c.id === chatId) || isWriting(chatId)) return;
+  const next = state.takeQueued(chatId);
+  if (next) sendMessage({ chatId, text: next.text, modelId: next.modelId, attachments: next.attachments });
+}
+
+/**
+ * Sends a message. While a reply in the chat is still being written, the message waits in the chat's
+ * queue instead and goes out when that reply ends (also when it is stopped or fails), one at a time.
+ */
 export function sendMessage(opts: { chatId: string; text: string; modelId: string; attachments: OutgoingAttachment[] }) {
   const { chatId, text, modelId, attachments } = opts;
   const state = useAppStore.getState();
+  if (isWriting(chatId)) {
+    state.queueMessage(chatId, { id: uid(), text, modelId, attachments });
+    track("message_queue", { model: modelId });
+    return;
+  }
   const chat = state.chats.find((c) => c.id === chatId);
   const now = Date.now();
   const userMessageId = uid();

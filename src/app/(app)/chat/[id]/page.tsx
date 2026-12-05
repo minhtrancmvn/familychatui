@@ -16,9 +16,10 @@ import { useT } from "@/lib/i18n";
 import { getModel, hasModel } from "@/lib/models";
 import { resumeStreaming, sendMessage, stopReply } from "@/lib/runner";
 import { useActiveProfile, useAppStore } from "@/lib/store";
-import type { Message } from "@/lib/types";
+import type { Message, QueuedMessage } from "@/lib/types";
 
 const NO_MESSAGES: Message[] = [];
+const NO_QUEUE: QueuedMessage[] = [];
 
 export default function ChatPage() {
   const { id } = useParams<{ id: string }>();
@@ -62,6 +63,8 @@ function ChatView({ chatId }: { chatId: string }) {
   const renameChat = useAppStore((s) => s.renameChat);
   const deleteChat = useAppStore((s) => s.deleteChat);
   const setPinned = useAppStore((s) => s.setPinned);
+  const queued = useAppStore((s) => s.queued[chatId]) ?? NO_QUEUE;
+  const removeQueued = useAppStore((s) => s.removeQueued);
   const defaultModelId = useAppStore((s) => s.settings.defaultModelId);
   const profile = useActiveProfile();
   const router = useRouter();
@@ -240,6 +243,8 @@ function ChatView({ chatId }: { chatId: string }) {
             }}
             streaming={streaming !== undefined}
             onStop={() => streaming && stopReply(chat.id, streaming.id)}
+            queued={queued}
+            onRemoveQueued={(id) => removeQueued(chat.id, id)}
             autoFocus
             placeholder={t("composer.placeholder", { model: getModel(modelId).name })}
           />

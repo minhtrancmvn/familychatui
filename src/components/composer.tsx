@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { ArrowUp, ChevronDown, FileText, LoaderCircle, Paperclip, Square, X } from "lucide-react";
+import { ArrowUp, ChevronDown, Clock, FileText, LoaderCircle, Paperclip, Square, X } from "lucide-react";
 import { type ClipboardEvent, type KeyboardEvent, useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { ModelAvatar } from "@/components/avatars";
@@ -14,7 +14,7 @@ import { useT } from "@/lib/i18n";
 import { track } from "@/lib/analytics";
 import { getModel } from "@/lib/models";
 import { useAppStore, useVisibleModels } from "@/lib/store";
-import type { Attachment, OutgoingAttachment } from "@/lib/types";
+import type { Attachment, OutgoingAttachment, QueuedMessage } from "@/lib/types";
 import { formatBytes, uid } from "@/lib/util";
 
 interface Draft {
@@ -27,6 +27,7 @@ interface Draft {
 }
 
 const MAX_ATTACHMENTS = 5;
+const NO_QUEUE: QueuedMessage[] = [];
 const MENTION = /(^|\s)@([^\s@]*)$/;
 
 export function Composer({
@@ -35,14 +36,20 @@ export function Composer({
   onSend,
   streaming = false,
   onStop,
+  queued = NO_QUEUE,
+  onRemoveQueued,
   placeholder,
   autoFocus = false,
 }: {
   modelId: string;
   onModelChange: (id: string) => void;
+  /** While `streaming`, what is sent here waits in the chat's queue (see sendMessage). */
   onSend: (text: string, attachments: OutgoingAttachment[]) => void;
   streaming?: boolean;
   onStop?: () => void;
+  /** Messages waiting for the current reply to end, oldest first. */
+  queued?: QueuedMessage[];
+  onRemoveQueued?: (id: string) => void;
   placeholder?: string;
   autoFocus?: boolean;
 }) {
@@ -128,7 +135,8 @@ export function Composer({
   const activeMention = Math.min(mentionIndex, Math.max(0, mentionOptions.length - 1));
   const blindToImages = !model.vision && drafts.some((d) => d.attachment.kind === "image");
   const reading = drafts.some((d) => d.reading);
-  const canSend = !streaming && !encoding && !reading && !blindToImages && (text.trim().length > 0 || drafts.length > 0);
+  const hasContent = text.trim().length > 0 || drafts.length > 0;
+  const canSend = !encoding && !reading && !blindToImages && hasContent;
 
   function resize() {
     const el = textareaRef.current;
@@ -322,6 +330,33 @@ export function Composer({
         </div>
       )}
 
+      {queued.length > 0 && (
+        <ul aria-label={t("composer.queued")} aria-live="polite" className="mb-2 space-y-1.5">
+          {queued.map((q) => (
+            <li key={q.id} className="flex items-center gap-2.5 rounded-2xl border border-border bg-surface-2 py-1 pl-3 pr-1">
+              <Clock className="size-4 shrink-0 text-muted" aria-hidden />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-sm">{q.text || q.attachments.map((a) => a.name).join(", ")}</span>
+                <span className="flex items-center gap-1.5 text-xs text-muted">
+                  <ModelAvatar model={getModel(q.modelId)} size={14} />
+                  {t("composer.queued")}
+                  {q.text && q.attachments.length > 0 && (
+                    <>
+                      <span aria-hidden>·</span>
+                      <Paperclip className="size-3" aria-label={t("composer.attachments")} />
+                      {q.attachments.length}
+                    </>
+                  )}
+                </span>
+              </span>
+              <IconButton label={t("composer.unqueue")} onClick={() => onRemoveQueued?.(q.id)}>
+                <X className="size-4" />
+              </IconButton>
+            </li>
+          ))}
+        </ul>
+      )}
+
       <div
         className={clsx(
           "rounded-[26px] border border-border bg-surface shadow-sm transition",
@@ -432,7 +467,7 @@ export function Composer({
             />
           </Popover>
           <div className="flex-1" />
-          {streaming ? (
+          {streaming && (
             <button
               type="button"
               aria-label={t("composer.stop")}
@@ -442,11 +477,13 @@ export function Composer({
             >
               <Square className="size-3.5" fill="currentColor" />
             </button>
-          ) : (
+          )}
+          {/* While a reply is being written, Send only shows once there is something to queue (where Send usually is). */}
+          {(!streaming || hasContent) && (
             <button
               type="button"
-              aria-label={t("composer.send")}
-              title={t("composer.send")}
+              aria-label={streaming ? t("composer.queue") : t("composer.send")}
+              title={streaming ? t("composer.queue") : t("composer.send")}
               disabled={!canSend}
               onClick={() => void submit()}
               className={clsx("inline-flex size-11 items-center justify-center rounded-full bg-accent text-accent-fg hover:bg-accent-hover disabled:bg-surface-3 disabled:text-muted disabled:active:scale-100 md:size-9", PRESS)}
