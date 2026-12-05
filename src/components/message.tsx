@@ -263,7 +263,8 @@ export function ChatMessage({ chatId, message, isLatest }: { chatId: string; mes
                 <Popover
                   open={retryOpen}
                   onOpenChange={setRetryOpen}
-                  className="bottom-full left-0 mb-1"
+                  side="top"
+                  className="left-0"
                   trigger={
                     <button
                       type="button"

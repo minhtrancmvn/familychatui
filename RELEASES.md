@@ -2,6 +2,12 @@
 
 Every merge to `main` deploys automatically and gets an entry here, newest first. Versions follow `package.json`: new features bump the minor number, fixes the patch number.
 
+## 0.13.0 (2026-12-05)
+
+- **Two new GPT models: GPT-6.2 Sol and GPT-6.2 Astra.** They're the newest GPT models, and they show up in the model picker and Explore models right away. Both can search the web, look at photos you send and read very long documents.
+- GPT-6.1 Sol, GPT-6.1 Terra and GPT-6 Luna stay available as before. The admin can still hide any model in Settings.
+- **The model list always fits on the screen.** With many models it used to slide under the top bar on the "Start a new chat" page, so the first few couldn't be tapped. It now opens downward when there isn't room above, and on a phone turned sideways it shrinks and scrolls instead. The same goes for "Retry with…" under a reply.
+
 ## 0.12.0 (2026-11-20)
 
 - **Tap a photo you sent to see it big.** It opens full screen on a black background, right in the chat, instead of in a new browser tab. Tap the X, beside the photo, or press Esc to go back.

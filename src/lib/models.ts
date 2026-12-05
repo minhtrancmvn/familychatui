@@ -28,6 +28,37 @@ export const MODELS: ModelInfo[] = [
     via: "9router combo",
   },
   {
+    // Added in 9router 0.5.123 (2026-12-05). Both GPT-6.2 models report a 1.05M-token context; the [1m] ids add nothing here.
+    id: "cx/gpt-6.2-sol",
+    search: true,
+    vision: true,
+    name: "GPT-6.2 Sol",
+    description: {
+      en: "Newest GPT. Strong all-rounder for writing, questions and code, and reads very long documents.",
+      vi: "GPT mới nhất. Giỏi toàn diện: viết, hỏi đáp và lập trình, đọc được tài liệu rất dài.",
+    },
+    logo: OPENAI,
+    initials: "GS",
+    color: "#0d8574",
+    tags: ["Reasoning", "Long context"],
+    via: "ChatGPT (Codex)",
+  },
+  {
+    id: "cx/gpt-6.2-astra",
+    search: true,
+    vision: true,
+    name: "GPT-6.2 Astra",
+    description: {
+      en: "The other new GPT-6.2 model, for everyday chat and long documents.",
+      vi: "Mô hình GPT-6.2 mới còn lại, cho trò chuyện hằng ngày và tài liệu dài.",
+    },
+    logo: OPENAI,
+    initials: "GA",
+    color: "#10806f",
+    tags: ["Long context"],
+    via: "ChatGPT (Codex)",
+  },
+  {
     id: "cx/gpt-6.1-sol",
     search: true,
     vision: true,
