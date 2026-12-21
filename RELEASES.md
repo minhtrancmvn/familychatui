@@ -2,6 +2,10 @@
 
 Every merge to `main` deploys automatically and gets an entry here, newest first. Versions follow `package.json`: new features bump the minor number, fixes the patch number.
 
+## 0.15.1 (2026-12-21)
+
+- **GPT-6.2 Astra starts out hidden**, like GPT-6.1 Terra and GPT-6 Luna, now that GPT-6.3 Astra is here. This only changes a brand-new setup. On a site that's already running, the admin's choices in Settings → "Models the family can see" still decide, so switch it off there to hide it for everyone.
+
 ## 0.15.0 (2026-12-21)
 
 - **New GPT model: GPT-6.3 Astra.** It's the newest GPT model and sits at the top of the model picker and Explore models. Like GPT-6.2, it can search the web, look at photos you send and read very long documents.

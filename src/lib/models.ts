@@ -191,8 +191,12 @@ export const MODELS: ModelInfo[] = [
 
 export const DEFAULT_MODEL_ID = "9r-combo";
 
-/** Hidden from the family until turned on in Settings. */
+/**
+ * Hidden from the family until turned on in Settings. Only used until the admin first saves the model list:
+ * a saved list replaces this one, so changes here don't reach an existing database.
+ */
 export const DEFAULT_HIDDEN_MODEL_IDS = [
+  "cx/gpt-6.2-astra",
   "cx/gpt-6.1-terra",
   "cx/gpt-6-luna[1m]",
   "ds/deepseek-flash",
