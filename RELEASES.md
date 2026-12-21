@@ -2,6 +2,12 @@
 
 Every merge to `main` deploys automatically and gets an entry here, newest first. Versions follow `package.json`: new features bump the minor number, fixes the patch number.
 
+## 0.15.0 (2026-12-21)
+
+- **New GPT model: GPT-6.3 Astra.** It's the newest GPT model and sits at the top of the model picker and Explore models. Like GPT-6.2, it can search the web, look at photos you send and read very long documents.
+- The first reply from it after a quiet spell can take around 15 seconds to start; after that it answers in a couple of seconds.
+- GPT-6.2 Sol, GPT-6.2 Astra and the older models stay available as before. The admin can still hide any model in Settings.
+
 ## 0.14.0 (2026-12-05)
 
 - **Send your next message while a reply is still coming.** Type it and press Enter (on a phone, tap the orange send button; Stop moves one step to the left). It waits above the message box and goes out by itself as soon as the reply ends. You can line up several; they go one at a time, in order.
