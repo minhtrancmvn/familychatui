@@ -1,0 +1,9 @@
+[Unit]
+Description=familychatui: back up the chat database every night (03:15 in Vietnam)
+
+[Timer]
+OnCalendar=*-*-* 20:15:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target
