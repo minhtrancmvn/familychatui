@@ -1,7 +1,8 @@
 "use client";
 
 import clsx from "clsx";
-import { Code, Download, FileSpreadsheet, FileText, Globe, X } from "lucide-react";
+import { Box, Code, Download, FileSpreadsheet, FileText, Globe, X } from "lucide-react";
+import dynamic from "next/dynamic";
 import { createContext, type ReactNode, useContext, useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
@@ -10,6 +11,9 @@ import { IconButton, PRESS, Segmented } from "@/components/ui";
 import { track } from "@/lib/analytics";
 import { downloadFile, type FileKind, frameDocument, parseTable, type ReplyFile } from "@/lib/files";
 import { useT } from "@/lib/i18n";
+
+// three.js is large, so it loads with the first 3D model someone opens.
+const ModelView = dynamic(() => import("@/components/model-view"), { ssr: false });
 
 interface CanvasState {
   /** Where the open file is drawn: beside the chat, or over it on a phone. */
@@ -45,7 +49,7 @@ export function CanvasLayout({ children }: { children: ReactNode }) {
   );
 }
 
-const ICONS: Record<FileKind, typeof Globe> = { web: Globe, doc: FileText, table: FileSpreadsheet, code: Code };
+const ICONS: Record<FileKind, typeof Globe> = { web: Globe, doc: FileText, table: FileSpreadsheet, model: Box, code: Code };
 
 function useDownload(file: ReplyFile) {
   const [state, setState] = useState<"idle" | "busy" | "failed">("idle");
@@ -116,8 +120,8 @@ function Canvas({ file, writing, onClose }: { file: ReplyFile; writing: boolean;
   const closeRef = useRef<HTMLDivElement>(null);
   const [picked, setPicked] = useState<"preview" | "code" | null>(null);
   const { state, download } = useDownload(file);
-  // A half-written page would reload on every word, so it shows as code until it's finished.
-  const live = writing && file.kind === "web";
+  // A half-written page would reload on every word, and half a 3D script can't run: both show as code until finished.
+  const live = writing && (file.kind === "web" || file.kind === "model");
   const view = file.kind === "code" || live ? "code" : (picked ?? "preview");
 
   useEffect(() => {
@@ -182,6 +186,8 @@ function Canvas({ file, writing, onClose }: { file: ReplyFile; writing: boolean;
           />
         ) : file.kind === "table" ? (
           <TableView file={file} />
+        ) : file.kind === "model" ? (
+          <ModelView file={file} />
         ) : (
           <div className="h-full overflow-y-auto px-5 py-4 text-[15px]">
             <div className="mx-auto max-w-2xl">

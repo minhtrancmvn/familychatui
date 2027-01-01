@@ -2,6 +2,14 @@
 
 Every merge to `main` deploys automatically and gets an entry here, newest first. Versions follow `package.json`: new features bump the minor number, fixes the patch number.
 
+## 0.17.0 (2027-01-01)
+
+- **Ask for a 3D model and see it in the chat.** Try "make a phone stand I can 3D print" or "a name tag that says MINH". The reply shows a 3D model file: open it, drag to turn it, pinch or scroll to zoom. Its size in millimetres is shown below.
+- **Downloads as STL**, the file type 3D printing apps open. If a shape has gaps that could spoil a print, the app says so.
+- **Want it bigger, thicker or with a hole?** Say so in the chat and a new version arrives.
+- Best for simple things: stands, boxes, hooks, holders, cups, tags. People and animals will look simplified, and lettering on models has no Vietnamese accents yet.
+- Check the shape in your 3D printing app before printing.
+
 ## 0.16.0 (2027-01-01)
 
 - **Ask for a file and open it right in the chat.** Ask for a letter, a small web page, a game, a table or a drawing, and the reply now shows it as a file. Tap it to open it: beside the chat on a computer, over the whole chat on a phone.

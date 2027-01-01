@@ -280,6 +280,31 @@ async function fileCanvas(page, prefix) {
   step(`${prefix}: a file in a reply opens in the canvas, runs sandboxed and downloads`);
 }
 
+/** A 3D model in a reply is built from its script, shows in 3D and downloads as a binary STL with no gaps. */
+async function model3d(page, prefix) {
+  await page.goto(`${BASE}/`);
+  await chat(page, prefix, "Create a 3D model file named holder.stl: a 20 mm cube with a 10 mm round hole from top to bottom.");
+  const card = page.getByRole("button", { name: "Open holder.stl" });
+  if (!(await card.count())) {
+    if (EXPECT_REPLY) throw new Error("3d: the reply has no holder.stl card");
+    return;
+  }
+  await card.click();
+  await page.getByRole("img", { name: /3D view of holder\.stl/ }).locator("canvas").waitFor();
+  await page.getByText("Size: 20 × 20 × 20 mm").waitFor();
+  if (await page.getByText(/has gaps/).count()) throw new Error("3d: the shape has gaps");
+  await shot(page, `${prefix}12-model`);
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("button", { name: "Download holder.stl" }).filter({ visible: true }).last().click(),
+  ]);
+  const stl = readFileSync(await download.path());
+  const triangles = stl.readUInt32LE(80);
+  if (triangles < 12 || stl.length !== 84 + triangles * 50) throw new Error(`3d: bad STL, ${triangles} triangles in ${stl.length} bytes`);
+  await page.getByRole("button", { name: "Close file" }).click();
+  step(`${prefix}: a 3D model is built, shown in 3D and downloads as STL (${triangles} triangles)`);
+}
+
 /** Analytics events pushed so far on this page (gtag-style `arguments` objects on the dataLayer). */
 function trackedEvents(page) {
   return page.evaluate(() =>
@@ -517,6 +542,7 @@ async function desktop(browser) {
 
   await queue(page, "d");
   await fileCanvas(page, "d");
+  await model3d(page, "d");
 
   await page.goto(url);
   await page.getByRole("button", { name: /Switch profile/ }).first().click();
@@ -552,6 +578,7 @@ async function phone(browser) {
   await chat(page, "m", "What is 2 + 3? Answer with one number.");
   await photoAndMath(page, "m");
   await fileCanvas(page, "m");
+  await model3d(page, "m");
   if (IMAGE) await pictures(page, "m");
   // Settings is the densest screen (the admin sees every section); check it at phone width too.
   await page.goto(`${BASE}/settings`);
