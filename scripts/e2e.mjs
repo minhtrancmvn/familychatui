@@ -255,6 +255,31 @@ async function photoAndMath(page, prefix) {
   step(`${prefix}: sent photos show as thumbnails that open in a lightbox (arrows, Escape, X); the reply's formula is drawn (${drawn} KaTeX)`);
 }
 
+/** A web page the model writes shows as a file: it opens in the canvas, runs sandboxed, and downloads. */
+async function fileCanvas(page, prefix) {
+  await page.goto(`${BASE}/`);
+  await chat(page, prefix, 'Create a web page file named hello.html with only a heading that says "Hello canvas".');
+  const card = page.getByRole("button", { name: "Open hello.html" });
+  if (!(await card.count())) {
+    if (EXPECT_REPLY) throw new Error("file: the reply has no hello.html card");
+    return;
+  }
+  await card.click();
+  const frame = page.locator('iframe[title="hello.html"]');
+  await page.frameLocator('iframe[title="hello.html"]').getByRole("heading", { name: "Hello canvas" }).waitFor();
+  const sandbox = (await frame.getAttribute("sandbox")) ?? "";
+  if (!sandbox || /same-origin/.test(sandbox)) throw new Error(`file: preview sandbox is "${sandbox}"`);
+  await shot(page, `${prefix}11-canvas`);
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("button", { name: "Download hello.html" }).filter({ visible: true }).last().click(),
+  ]);
+  if (download.suggestedFilename() !== "hello.html") throw new Error(`file: downloaded as ${download.suggestedFilename()}`);
+  await page.getByRole("button", { name: "Close file" }).click();
+  await frame.waitFor({ state: "detached" });
+  step(`${prefix}: a file in a reply opens in the canvas, runs sandboxed and downloads`);
+}
+
 /** Analytics events pushed so far on this page (gtag-style `arguments` objects on the dataLayer). */
 function trackedEvents(page) {
   return page.evaluate(() =>
@@ -491,6 +516,7 @@ async function desktop(browser) {
   }
 
   await queue(page, "d");
+  await fileCanvas(page, "d");
 
   await page.goto(url);
   await page.getByRole("button", { name: /Switch profile/ }).first().click();
@@ -525,6 +551,7 @@ async function phone(browser) {
   step("m: Enter adds a new line on a phone; the Send button sends (below)");
   await chat(page, "m", "What is 2 + 3? Answer with one number.");
   await photoAndMath(page, "m");
+  await fileCanvas(page, "m");
   if (IMAGE) await pictures(page, "m");
   // Settings is the densest screen (the admin sees every section); check it at phone width too.
   await page.goto(`${BASE}/settings`);
