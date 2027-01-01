@@ -2,6 +2,11 @@
 
 Every merge to `main` deploys automatically and gets an entry here, newest first. Versions follow `package.json`: new features bump the minor number, fixes the patch number.
 
+## 0.17.1 (2027-01-02)
+
+- **Chats are now backed up every night.** The server keeps the last 14 nights, and the owner's Mac collects a copy each day it's on and keeps the last 30. If the server ever breaks, chats and profiles can be brought back.
+- Good to know: a chat you delete disappears from the app at once, but stays in those backups until they age out (about a month).
+
 ## 0.17.0 (2027-01-01)
 
 - **Ask for a 3D model and see it in the chat.** Try "make a phone stand I can 3D print" or "a name tag that says MINH". The reply shows a 3D model file: open it, drag to turn it, pinch or scroll to zoom. Its size in millimetres is shown below.

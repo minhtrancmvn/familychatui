@@ -1,0 +1,17 @@
+[Unit]
+Description=familychatui: back up the chat database
+
+[Service]
+Type=oneshot
+User=familychat
+Group=familychat
+Environment=NODE_OPTIONS=--disable-warning=ExperimentalWarning
+ExecStart=/usr/bin/node /opt/familychatui/deploy/backup-db.mjs /var/lib/familychatui/familychatui.sqlite /var/backups/familychatui 14
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateNetwork=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/familychatui /var/backups/familychatui
+Nice=10
+MemoryMax=300M

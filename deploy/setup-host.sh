@@ -3,6 +3,7 @@
 # One-time, idempotent host setup. Run on the server as the admin user (sudo), from a copied deploy/ dir:
 #   DOMAIN=chat.example.com bash setup-host.sh     # app user, folders, env file, unit, gate, nginx, certificate
 #   DOMAIN=chat.example.com CI_PUBLIC_KEY="ssh-ed25519 AAAA... familychatui-ci" bash setup-host.sh   # + CI key
+#   DOMAIN=chat.example.com BACKUP_PUBLIC_KEY="ssh-ed25519 AAAA... familychatui-backup" bash setup-host.sh   # + key that may only read backups
 # Needs the Cloudflare DNS record first (certbot checks it over HTTP). Re-run after changing anything in deploy/.
 #
 # Layout: code /opt/familychatui (releases/, current, deploy/), data /var/lib/familychatui,
@@ -29,6 +30,11 @@ sudo install -o root -g root -m 755 "$DEPLOY_DIR/activate-release.sh" "$ROOT/dep
 sudo install -o root -g root -m 755 "$DEPLOY_DIR/prune-releases.sh" "$ROOT/deploy/prune-releases.sh"
 sudo install -o root -g root -m 755 "$DEPLOY_DIR/update-geo-allowlist.py" "$ROOT/deploy/update-geo-allowlist.py"
 
+sudo install -o root -g root -m 755 "$DEPLOY_DIR/backup-db.mjs" "$ROOT/deploy/backup-db.mjs"
+sudo install -o root -g root -m 755 "$DEPLOY_DIR/backup-latest.sh" "$ROOT/deploy/backup-latest"
+# The app's user writes backups; the admin's group may read them (setgid passes the group on to new files).
+sudo install -d -o familychat -g "$(id -gn)" -m 2750 /var/backups/familychatui
+
 sudo install -d -o root -g familychat -m 750 /etc/familychatui
 if ! sudo test -f /etc/familychatui/env; then
     printf 'NINEROUTER_API_KEY=\nFAMILY_PASSWORD=\n' | sudo install -o root -g familychat -m 640 /dev/stdin /etc/familychatui/env
@@ -38,11 +44,19 @@ fi
 sudo install -m 644 "$DEPLOY_DIR/familychatui.service" /etc/systemd/system/familychatui.service
 sudo install -m 644 "$DEPLOY_DIR/familychatui-geo.service" /etc/systemd/system/familychatui-geo.service
 sudo install -m 644 "$DEPLOY_DIR/familychatui-geo.timer" /etc/systemd/system/familychatui-geo.timer
+sudo install -m 644 "$DEPLOY_DIR/familychatui-backup.service" /etc/systemd/system/familychatui-backup.service
+sudo install -m 644 "$DEPLOY_DIR/familychatui-backup.timer" /etc/systemd/system/familychatui-backup.timer
 sudo systemctl daemon-reload
 sudo systemctl enable familychatui
+sudo systemctl enable --now familychatui-backup.timer
 
 if [[ -n "${CI_PUBLIC_KEY:-}" ]]; then
     entry="restrict,command=\"$ROOT/deploy/deploy-gate\" $CI_PUBLIC_KEY"
+    grep -qxF "$entry" "$HOME/.ssh/authorized_keys" || printf '%s\n' "$entry" >>"$HOME/.ssh/authorized_keys"
+fi
+
+if [[ -n "${BACKUP_PUBLIC_KEY:-}" ]]; then
+    entry="restrict,command=\"$ROOT/deploy/backup-latest\" $BACKUP_PUBLIC_KEY"
     grep -qxF "$entry" "$HOME/.ssh/authorized_keys" || printf '%s\n' "$entry" >>"$HOME/.ssh/authorized_keys"
 fi
 
