@@ -4,8 +4,8 @@
  * The file is the block's text, so it is stored, kept and deleted with the message.
  */
 
-/** web: shown in a sandboxed frame. doc: Markdown, downloaded as Word. table: CSV. code: text only. */
-export type FileKind = "web" | "doc" | "table" | "code";
+/** web: shown in a sandboxed frame. doc: Markdown, downloaded as Word. table: CSV. model: 3D (model3d.ts). code: text only. */
+export type FileKind = "web" | "doc" | "table" | "model" | "code";
 
 export interface ReplyFile {
   name: string;
@@ -19,8 +19,11 @@ const NAME = /^[^\\/:*?"<>|\u0000-\u001f]{1,100}\.[a-z0-9]{1,10}$/i;
 const DOC_EXT = new Set(["md", "markdown", "docx", "doc", "odt", "rtf", "pdf"]);
 const TABLE_EXT = new Set(["csv", "tsv", "xlsx", "xls", "ods"]);
 const WEB_EXT = new Set(["html", "htm", "svg"]);
+// Names a model may give a 3D shape. A script under any of them is run and downloads as .stl.
+const MODEL_EXT = new Set(["stl", "jscad", "obj", "3mf", "glb", "gltf", "step", "stp", "ply", "blend", "fbx"]);
+const SCRIPT_LANG = new Set(["js", "javascript", "jscad"]);
 // Text saved under one of these names would be a broken file.
-const BINARY_EXT = new Set(["pptx", "ppt", "zip", "png", "jpg", "jpeg", "gif", "webp", "mp3", "mp4", "exe", "ipa", "apk"]);
+const BINARY_EXT = new Set(["pptx", "ppt", "zip", "png", "jpg", "jpeg", "gif", "webp", "mp3", "mp4", "exe", "ipa", "apk", "3mf", "glb", "blend", "fbx"]);
 
 function withExtension(name: string, ext: string): string {
   return `${name.slice(0, name.lastIndexOf("."))}.${ext}`;
@@ -37,6 +40,9 @@ export function replyFile(lang: string | undefined, meta: string | undefined, te
     return null;
   }
   const ext = given.slice(given.lastIndexOf(".") + 1).toLowerCase();
+  if (MODEL_EXT.has(ext) && SCRIPT_LANG.has(language)) return { name: withExtension(given, "stl"), kind: "model", lang: "jscad", text };
+  // A mesh written out as text.
+  if (ext === "stl" || ext === "obj") return { name: given, kind: "model", lang: ext, text };
   if (BINARY_EXT.has(ext)) return null;
   if (WEB_EXT.has(ext)) return { name: given, kind: "web", lang: ext === "svg" ? "svg" : "html", text };
   if (DOC_EXT.has(ext)) {
@@ -107,6 +113,10 @@ const MIME: Record<string, string> = { html: "text/html", htm: "text/html", svg:
 async function fileBlob(file: ReplyFile): Promise<Blob> {
   const ext = file.name.slice(file.name.lastIndexOf(".") + 1).toLowerCase();
   if (ext === "docx") return (await import("./docx")).markdownToDocx(file.text);
+  if (ext === "stl") {
+    const { modelTriangles, stlBlob } = await import("./model3d");
+    return stlBlob(await modelTriangles(file));
+  }
   // Excel only reads a CSV as UTF-8 (Vietnamese!) when it starts with a byte order mark.
   return new Blob([file.kind === "table" ? `\uFEFF${file.text}` : file.text], { type: `${MIME[ext] ?? "text/plain"};charset=utf-8` });
 }
