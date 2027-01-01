@@ -19,7 +19,23 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   // Private family app: keep every page out of search results (robots.txt also disallows crawling).
   async headers() {
-    return [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }];
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
+      },
+      {
+        // Pages only: picture attachments send a stricter policy of their own.
+        source: "/((?!api/).*)",
+        headers: [
+          // Files a model wrote run in a sandboxed srcdoc frame (src/components/canvas.tsx); this keeps such a
+          // frame from navigating to another site. Only reCAPTCHA and Tag Manager need real frames.
+          { key: "Content-Security-Policy", value: "frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/ https://www.googletagmanager.com" },
+        ],
+      },
+    ];
   },
   turbopack: {
     // A stray package-lock.json in the home folder otherwise makes Next guess the wrong workspace root.

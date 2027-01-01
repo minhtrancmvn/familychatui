@@ -7,6 +7,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { ModelAvatar } from "@/components/avatars";
+import { CanvasLayout } from "@/components/canvas";
 import { Composer } from "@/components/composer";
 import { ChatMessage } from "@/components/message";
 import { MenuItem, Popover } from "@/components/popover";
@@ -23,7 +24,11 @@ const NO_QUEUE: QueuedMessage[] = [];
 
 export default function ChatPage() {
   const { id } = useParams<{ id: string }>();
-  return <ChatView key={id} chatId={id} />;
+  return (
+    <CanvasLayout key={id}>
+      <ChatView chatId={id} />
+    </CanvasLayout>
+  );
 }
 
 /** Fetches the chat's messages the first time it's opened on this page load. */

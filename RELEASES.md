@@ -2,6 +2,14 @@
 
 Every merge to `main` deploys automatically and gets an entry here, newest first. Versions follow `package.json`: new features bump the minor number, fixes the patch number.
 
+## 0.16.0 (2027-01-01)
+
+- **Ask for a file and open it right in the chat.** Ask for a letter, a small web page, a game, a table or a drawing, and the reply now shows it as a file. Tap it to open it: beside the chat on a computer, over the whole chat on a phone.
+- **Download button.** It's on the file in the chat and at the top when the file is open. Letters and documents download as Word files, tables as CSV files that open in Excel, and web pages, drawings and code as they are.
+- **Want something changed?** Say so in the chat, and the new version arrives as a new file. The old one stays where it was.
+- Web pages and games run in a closed-off box: they can't see your chats or reach the internet.
+- Not available yet: making PowerPoint or PDF files, and editing a file by hand in the app.
+
 ## 0.15.1 (2026-12-21)
 
 - **GPT-6.2 Astra starts out hidden**, like GPT-6.1 Terra and GPT-6 Luna, now that GPT-6.3 Astra is here. This only changes a brand-new setup. On a site that's already running, the admin's choices in Settings → "Models the family can see" still decide, so switch it off there to hide it for everyone.

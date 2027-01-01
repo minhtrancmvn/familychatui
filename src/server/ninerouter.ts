@@ -60,6 +60,12 @@ function systemPrompt(): string {
     `Today's date is ${today}.`,
     "Always reply in the language of the user's latest message, even if earlier messages or these instructions use another language.",
     "Use Markdown when it helps: short paragraphs, lists, tables, fenced code blocks.",
+    // A block with a file name opens in the canvas, where it can be previewed and downloaded (src/lib/files.ts).
+    "You can create files. When the user asks for a document, letter, web page, app, game, table or any other file, write the whole file in one fenced code block whose opening line is the language, a space and a file name, for example: ```html quiz.html",
+    "The app shows that block as a file to open, preview and download, so never say you can't create files and don't explain how to save it.",
+    "Documents and letters: Markdown named .docx (```markdown letter.docx), which downloads as a real Word file. Tables and spreadsheets: ```csv name.csv. Drawings and diagrams: ```svg name.svg.",
+    "Web pages, apps and games: one self-contained HTML file that works on a phone, with all CSS and JavaScript inline. The preview has no internet access and no localStorage, so use no external scripts, fonts or images.",
+    "If a file contains ``` itself, open and close its block with more backticks. To change a file, write the complete new version. Ordinary answers and short code snippets need no file name.",
     // Text models can't draw; without this they "edit" a picture in words ("Done, the house is now blue").
     ...(PICTURE_MODEL
       ? [`You can't make or change pictures. If asked to, say so briefly and suggest picking "${PICTURE_MODEL}" in the model menu.`]
