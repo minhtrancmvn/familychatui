@@ -78,6 +78,13 @@ const MIGRATIONS: string[] = [
   ALTER TABLE chats ADD COLUMN pin_order REAL;
   UPDATE chats SET pin_order = -updated_at WHERE pinned = 1;
   `,
+  // 5: "About me" (a note the model gets in every chat), and chats someone shared: whose copy it is, and whether
+  // it has been opened yet.
+  `
+  ALTER TABLE profiles ADD COLUMN about TEXT NOT NULL DEFAULT '';
+  ALTER TABLE chats ADD COLUMN shared_by TEXT;
+  ALTER TABLE chats ADD COLUMN unseen INTEGER NOT NULL DEFAULT 0;
+  `,
 ];
 
 function open(): Db {

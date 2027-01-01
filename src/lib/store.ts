@@ -115,7 +115,10 @@ function mergeChats(current: Chat[], incoming: Chat[]): Chat[] {
     return mine?.loaded ? { ...c, messages: mine.messages, loaded: true } : c;
   });
   // Brand-new chats that haven't reached the server yet.
-  const unsent = current.filter((c) => !c.loaded && c.messages.length > 0 && !incoming.some((i) => i.id === c.id));
+  const justMade = Date.now() - 60_000;
+  const unsent = current.filter(
+    (c) => (!c.loaded || c.createdAt > justMade) && c.messages.length > 0 && !incoming.some((i) => i.id === c.id),
+  );
   return [...unsent, ...merged];
 }
 
@@ -271,7 +274,7 @@ export const useAppStore = create<AppState>()(
           const mine = s.chats.find((c) => c.id === id);
           // A reply streaming in here is newer than the server's copy.
           if (mine?.loaded) return {};
-          const loaded = { ...chat, loaded: true };
+          const loaded = { ...chat, loaded: true, unseen: undefined };
           return { chats: mine ? mapChat(s.chats, id, () => loaded) : [loaded, ...s.chats] };
         });
         return "ok";
@@ -409,6 +412,18 @@ if (typeof window !== "undefined") {
     else useAppStore.setState({ activeProfileId: null, chats: [] });
   });
 }
+
+const REFRESH_AFTER_MS = 60_000;
+
+/** An app left open for a while catches up when it's looked at again (a shared chat, a change on another device). */
+function refreshWhenBack() {
+  let hiddenAt = 0;
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") hiddenAt = Date.now();
+    else if (hiddenAt && Date.now() - hiddenAt > REFRESH_AFTER_MS) useAppStore.getState().loadSession().catch(() => undefined);
+  });
+}
+if (typeof document !== "undefined") refreshWhenBack();
 
 let sessionLoad: Promise<void> | null = null;
 

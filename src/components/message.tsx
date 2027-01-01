@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { ChevronDown, Download, FileText, Globe, ImageIcon, RefreshCw } from "lucide-react";
+import { ChevronDown, Download, FileText, Globe, ImageIcon, RefreshCw, Share2 } from "lucide-react";
 import { useState } from "react";
 
 import { ModelAvatar } from "@/components/avatars";
@@ -9,6 +9,7 @@ import { Lightbox } from "@/components/lightbox";
 import { CopyButton, Markdown } from "@/components/markdown";
 import { ModelMenu } from "@/components/model-menu";
 import { Popover } from "@/components/popover";
+import { ShareDialog } from "@/components/share-dialog";
 import { track } from "@/lib/analytics";
 import { getModel } from "@/lib/models";
 import { useT } from "@/lib/i18n";
@@ -173,6 +174,7 @@ const actionClass =
 export function ChatMessage({ chatId, message, isLatest }: { chatId: string; message: Message; isLatest: boolean }) {
   const t = useT();
   const [retryOpen, setRetryOpen] = useState(false);
+  const [sharing, setSharing] = useState(false);
 
   if (message.role === "user") {
     const attachments = message.attachments ?? [];
@@ -254,6 +256,12 @@ export function ChatMessage({ chatId, message, isLatest }: { chatId: string; mes
             ) : (
               <CopyButton text={message.content} className={actionClass} onCopied={() => track("reply_copy", { model: model.id })} />
             )}
+            {message.status === "done" && (
+              <button type="button" className={actionClass} onClick={() => setSharing(true)}>
+                <Share2 className="size-3.5" />
+                {t("msg.share")}
+              </button>
+            )}
             {isLatest && (
               <>
                 <button type="button" className={actionClass} onClick={() => regenerate(chatId, message.id)}>
@@ -292,6 +300,7 @@ export function ChatMessage({ chatId, message, isLatest }: { chatId: string; mes
           </div>
         )}
       </div>
+      {sharing && <ShareDialog chatId={chatId} messageId={message.id} onClose={() => setSharing(false)} />}
     </div>
   );
 }

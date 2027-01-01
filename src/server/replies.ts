@@ -4,7 +4,7 @@ import { getModel } from "@/lib/models";
 import type { Attachment, MessageStatus, ReplyEvent, Source } from "@/lib/types";
 
 import { type GeneratedImage, generateImage, streamReply } from "./ninerouter";
-import { finishReply, getMessage, type HistoryMessage, imageRefsFor, messageAttachments, saveReplyProgress } from "./repo";
+import { aboutForChat, finishReply, getMessage, type HistoryMessage, imageRefsFor, messageAttachments, saveReplyProgress } from "./repo";
 import { titleChat } from "./titles";
 
 /**
@@ -93,7 +93,7 @@ export function startReply(chatId: string, replyId: string, modelId: string, his
         if (!prompt) throw new Error("Describe the picture you want.");
         images.push(await generateImage(modelId, prompt, imageRefsFor(chatId, replyId), signal));
       } else {
-        for await (const event of streamReply(modelId, history, signal)) {
+        for await (const event of streamReply(modelId, history, aboutForChat(chatId), signal)) {
           if (event.type === "delta") {
             reply.content += event.text;
             reply.searching = false;

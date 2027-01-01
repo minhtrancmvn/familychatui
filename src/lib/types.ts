@@ -107,8 +107,21 @@ export interface Chat {
   /** Pinned: listed at the top (by `pinOrder`, lowest first) and never deleted automatically or by a cleanup. */
   pinned?: boolean;
   pinOrder?: number;
+  /** A copy someone in the family shared: their name at the time. */
+  sharedBy?: string;
+  /** A shared copy that hasn't been opened yet. */
+  unseen?: boolean;
   /** Client only: messages have been fetched from the server. */
   loaded?: boolean;
+}
+
+/** A message that contains the searched text. `match` is the text as written there. */
+export interface SearchHit {
+  chatId: string;
+  messageId: string;
+  before: string;
+  match: string;
+  after: string;
 }
 
 /** Shared by the whole family; stored on the server. */

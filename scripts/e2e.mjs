@@ -305,6 +305,31 @@ async function model3d(page, prefix) {
   step(`${prefix}: a 3D model is built, shown in 3D and downloads as STL (${triangles} triangles)`);
 }
 
+/** "About me" is saved for this profile only, and search finds words inside messages, whatever the case or accents. */
+async function aboutAndSearch(page, prefix) {
+  await page.goto(`${BASE}/settings`);
+  const note = page.getByRole("textbox", { name: "About me" });
+  await note.fill(`My favourite fruit is the dragon fruit ${TAG}.`);
+  await page.getByRole("button", { name: "Save note" }).click();
+  await page.getByRole("status").filter({ hasText: "Saved" }).waitFor();
+  const session = await (await page.request.get(`${BASE}/api/session`)).text();
+  if (session.includes(`dragon fruit ${TAG}`)) throw new Error("about: the note is in the profile list");
+  await page.goto(`${BASE}/`);
+  await chat(page, prefix, "What is my favourite fruit? Answer in a few words.");
+  const answer = await page.locator(".bg-bubble-bot").last().innerText();
+  if (EXPECT_REPLY && !/dragon/i.test(answer)) throw new Error(`about: the model didn't use the note: ${answer.slice(0, 200)}`);
+  await page.goto(`${BASE}/`);
+  const search = page.getByRole("textbox", { name: "Search chats" });
+  await search.fill("MÝ FAVOURITE frúit");
+  const hit = page.getByRole("link").filter({ has: page.locator("mark") }).first();
+  await hit.waitFor();
+  await shot(page, `${prefix}13-search`);
+  await hit.click();
+  await page.waitForURL(/\/chat\/.+#m-/);
+  await page.locator(".bg-bubble-user", { hasText: "favourite fruit" }).waitFor();
+  step(`${prefix}: the About me note reaches the model and stays private; search finds text inside messages`);
+}
+
 /** Analytics events pushed so far on this page (gtag-style `arguments` objects on the dataLayer). */
 function trackedEvents(page) {
   return page.evaluate(() =>
@@ -543,6 +568,7 @@ async function desktop(browser) {
   await queue(page, "d");
   await fileCanvas(page, "d");
   await model3d(page, "d");
+  await aboutAndSearch(page, "d");
 
   await page.goto(url);
   await page.getByRole("button", { name: /Switch profile/ }).first().click();
