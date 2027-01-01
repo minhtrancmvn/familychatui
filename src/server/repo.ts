@@ -11,9 +11,11 @@ import type {
   OutgoingAttachment,
   Profile,
   ProfileInput,
+  SearchHit,
   Source,
   UsageReport,
 } from "@/lib/types";
+import { foldText } from "@/lib/util";
 
 import { db, tx } from "./db";
 import type { GeneratedImage } from "./ninerouter";
@@ -97,6 +99,20 @@ export function setProfileLanguage(id: string, language: Lang): Profile | null {
   return getProfile(id);
 }
 
+export function getAbout(id: string): string {
+  return (db().prepare("SELECT about FROM profiles WHERE id = ?").get(id) as { about: string } | undefined)?.about ?? "";
+}
+
+export function setAbout(id: string, about: string): void {
+  db().prepare("UPDATE profiles SET about = ? WHERE id = ?").run(about, id);
+}
+
+/** The note of whoever owns the chat. */
+export function aboutForChat(chatId: string): string {
+  const owner = chatOwner(chatId);
+  return owner ? getAbout(owner) : "";
+}
+
 /** Deletes the profile with its chats (ON DELETE CASCADE). */
 export function deleteProfile(id: string): boolean {
   return db().prepare("DELETE FROM profiles WHERE id = ?").run(id).changes > 0;
@@ -156,6 +172,8 @@ interface ChatRow {
   updated_at: number;
   pinned: number;
   pin_order: number | null;
+  shared_by: string | null;
+  unseen: number;
 }
 
 interface MessageRow {
@@ -190,6 +208,8 @@ function toChat(r: ChatRow, messages: Message[] = [], loaded = false): Chat {
     updatedAt: r.updated_at,
     pinned: r.pinned === 1,
     pinOrder: r.pin_order ?? undefined,
+    sharedBy: r.shared_by ?? undefined,
+    unseen: r.unseen === 1 || undefined,
     messages,
     loaded,
   };
@@ -280,6 +300,7 @@ export function getChat(profileId: string, chatId: string): Chat | null {
     | ChatRow
     | undefined;
   if (!row) return null;
+  if (row.unseen) db().prepare("UPDATE chats SET unseen = 0 WHERE id = ?").run(chatId);
   const byMessage = new Map<string, Attachment[]>();
   for (const a of attachmentRows(chatId, false)) {
     const list = byMessage.get(a.message_id) ?? [];
@@ -288,6 +309,44 @@ export function getChat(profileId: string, chatId: string): Chat | null {
   }
   const messages = messageRows(chatId).map((m) => toMessage(m, byMessage.get(m.id) ?? []));
   return toChat(row, messages, true);
+}
+
+const MAX_HITS = 30;
+
+/** The newest messages of the profile that contain `query`, at most one per chat. */
+export function searchMessages(profileId: string, query: string): SearchHit[] {
+  const wanted = foldText(query);
+  const hits = new Map<string, SearchHit>();
+  if (!wanted) return [];
+  const rows = db()
+    .prepare(
+      "SELECT m.id, m.chat_id, m.content FROM messages m JOIN chats c ON c.id = m.chat_id WHERE c.profile_id = ? ORDER BY m.created_at DESC, m.rowid DESC",
+    )
+    .iterate(profileId) as Iterable<{ id: string; chat_id: string; content: string }>;
+  for (const row of rows) {
+    if (hits.has(row.chat_id) || !foldText(row.content).includes(wanted)) continue;
+    hits.set(row.chat_id, { chatId: row.chat_id, messageId: row.id, ...excerpt(row.content, wanted) });
+    if (hits.size >= MAX_HITS) break;
+  }
+  return [...hits.values()];
+}
+
+/** The text around the first match. Letters are folded one by one here, so positions fit the original text. */
+function excerpt(content: string, wanted: string): Pick<SearchHit, "before" | "match" | "after"> {
+  const letters = Array.from(content.normalize("NFC"));
+  let folded = "";
+  const at: number[] = [];
+  letters.forEach((letter, i) => {
+    for (const unit of foldText(letter)) {
+      folded += unit;
+      for (let k = 0; k < unit.length; k++) at.push(i);
+    }
+  });
+  const found = folded.indexOf(wanted);
+  const start = at[found] ?? 0;
+  const end = (at[found + wanted.length - 1] ?? 0) + 1;
+  const clean = (from: number, to: number) => letters.slice(Math.max(0, from), to).join("").replace(/\s+/g, " ");
+  return { before: `${start > 24 ? "…" : ""}${clean(start - 24, start).trimStart()}`, match: clean(start, end), after: clean(end, end + 80) };
 }
 
 /** A rename by a person; automatic titles never replace it. */
@@ -370,6 +429,44 @@ export function deleteChatsInactiveSince(cutoff: number, profileId?: string): st
 
 export function deleteChat(profileId: string, chatId: string): boolean {
   return db().prepare("DELETE FROM chats WHERE id = ? AND profile_id = ?").run(chatId, profileId).changes > 0;
+}
+
+/**
+ * Copies a chat (or one reply and the question before it) into another profile, attachments included. Returns
+ * false when the chat or message isn't the sender's.
+ */
+export function shareChat(from: Profile, chatId: string, toProfileId: string, messageId?: string): boolean {
+  return tx(() => {
+    const conn = db();
+    const chat = conn.prepare("SELECT * FROM chats WHERE id = ? AND profile_id = ?").get(chatId, from.id) as ChatRow | undefined;
+    if (!chat) return false;
+    let rows = messageRows(chatId);
+    if (messageId) {
+      const end = rows.findIndex((m) => m.id === messageId);
+      if (end < 0) return false;
+      rows = rows.slice(rows[end].role === "assistant" && rows[end - 1]?.role === "user" ? end - 1 : end, end + 1);
+    }
+    if (!rows.length) return false;
+    const copyId = crypto.randomUUID();
+    const now = Date.now();
+    conn
+      .prepare(
+        "INSERT INTO chats (id, profile_id, title, model_id, created_at, updated_at, title_state, shared_by, unseen) VALUES (?, ?, ?, ?, ?, ?, 'user', ?, 1)",
+      )
+      .run(copyId, toProfileId, chat.title, chat.model_id, now, now, from.name);
+    const copyMessage = conn.prepare(
+      "INSERT INTO messages (id, chat_id, role, content, model_id, status, sources, error, created_at) SELECT ?, ?, role, content, model_id, status, sources, error, created_at FROM messages WHERE id = ?",
+    );
+    const copyAttachment = conn.prepare(
+      "INSERT INTO attachments (id, message_id, position, name, size, kind, mime, data) SELECT ?, ?, position, name, size, kind, mime, data FROM attachments WHERE id = ?",
+    );
+    for (const row of rows) {
+      const id = crypto.randomUUID();
+      copyMessage.run(id, copyId, row.id);
+      for (const a of messageAttachments(row.id)) copyAttachment.run(crypto.randomUUID(), id, a.id);
+    }
+    return true;
+  });
 }
 
 export function getMessage(messageId: string): MessageRow | null {
@@ -538,13 +635,15 @@ export function usageReport(days: number, tzOffsetMinutes: number): UsageReport 
   const today = Math.floor((Date.now() + offset) / DAY_MS);
   const firstDay = today - days + 1;
   const since = firstDay * DAY_MS - offset;
+  // A shared chat is a copy; what was written before it was shared counts only in the original.
+  const own = (m: string) => `${m}.created_at >= (SELECT created_at FROM chats WHERE id = ${m}.chat_id)`;
   const count = (sql: string) => (conn.prepare(sql).get(since) as { n: number }).n;
 
   const replies = conn
     .prepare(
       `SELECT m.model_id AS modelId, COUNT(*) AS replies, SUM(m.status = 'error') AS failed,
               COALESCE(SUM((SELECT COUNT(*) FROM attachments a WHERE a.message_id = m.id)), 0) AS pictures
-       FROM messages m WHERE m.role = 'assistant' AND m.status != 'streaming' AND m.created_at >= ?
+       FROM messages m WHERE m.role = 'assistant' AND m.status != 'streaming' AND m.created_at >= ? AND ${own("m")}
        GROUP BY m.model_id ORDER BY replies DESC, m.model_id`,
     )
     .all(since) as Array<{ modelId: string; replies: number; failed: number; pictures: number }>;
@@ -553,7 +652,7 @@ export function usageReport(days: number, tzOffsetMinutes: number): UsageReport 
     (
       conn
         .prepare(
-          "SELECT CAST((created_at + ?) / 86400000 AS INTEGER) AS d, COUNT(*) AS n FROM messages WHERE role = 'user' AND created_at >= ? GROUP BY d",
+          `SELECT CAST((m.created_at + ?) / 86400000 AS INTEGER) AS d, COUNT(*) AS n FROM messages m WHERE m.role = 'user' AND m.created_at >= ? AND ${own("m")} GROUP BY d`,
         )
         .all(offset, since) as Array<{ d: number; n: number }>
     ).map((r) => [r.d, r.n]),
@@ -565,22 +664,22 @@ export function usageReport(days: number, tzOffsetMinutes: number): UsageReport 
 
   const errors = conn
     .prepare(
-      `SELECT error, COUNT(*) AS count FROM messages
-       WHERE role = 'assistant' AND status = 'error' AND error IS NOT NULL AND created_at >= ?
-       GROUP BY error ORDER BY count DESC, error LIMIT 5`,
+      `SELECT m.error, COUNT(*) AS count FROM messages m
+       WHERE m.role = 'assistant' AND m.status = 'error' AND m.error IS NOT NULL AND m.created_at >= ? AND ${own("m")}
+       GROUP BY m.error ORDER BY count DESC, m.error LIMIT 5`,
     )
     .all(since) as Array<{ error: string; count: number }>;
 
   return {
     days,
     totals: {
-      messages: count("SELECT COUNT(*) AS n FROM messages WHERE role = 'user' AND created_at >= ?"),
-      newChats: count("SELECT COUNT(*) AS n FROM chats WHERE created_at >= ?"),
+      messages: count(`SELECT COUNT(*) AS n FROM messages m WHERE m.role = 'user' AND m.created_at >= ? AND ${own("m")}`),
+      newChats: count("SELECT COUNT(*) AS n FROM chats WHERE created_at >= ? AND shared_by IS NULL"),
       replies: replies.reduce((sum, r) => sum + r.replies, 0),
       failed: replies.reduce((sum, r) => sum + r.failed, 0),
       pictures: replies.reduce((sum, r) => sum + r.pictures, 0),
       activeProfiles: count(
-        "SELECT COUNT(DISTINCT c.profile_id) AS n FROM messages m JOIN chats c ON c.id = m.chat_id WHERE m.role = 'user' AND m.created_at >= ?",
+        `SELECT COUNT(DISTINCT c.profile_id) AS n FROM messages m JOIN chats c ON c.id = m.chat_id WHERE m.role = 'user' AND m.created_at >= ? AND ${own("m")}`,
       ),
       profiles: countProfiles(),
     },

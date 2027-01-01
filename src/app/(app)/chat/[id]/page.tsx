@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { ArrowDown, MoreHorizontal, Pencil, Pin, PinOff, SquarePen, Trash2 } from "lucide-react";
+import { ArrowDown, MoreHorizontal, Pencil, Pin, PinOff, Share2, SquarePen, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -11,6 +11,7 @@ import { CanvasLayout } from "@/components/canvas";
 import { Composer } from "@/components/composer";
 import { ChatMessage } from "@/components/message";
 import { MenuItem, Popover } from "@/components/popover";
+import { ShareDialog } from "@/components/share-dialog";
 import { PageHeader, useShell } from "@/components/shell";
 import { Button, ConfirmDialog, IconButton, Modal } from "@/components/ui";
 import { useT } from "@/lib/i18n";
@@ -78,6 +79,7 @@ function ChatView({ chatId }: { chatId: string }) {
   const [modelId, setModelId] = useState(chat && hasModel(chat.modelId) ? chat.modelId : defaultModelId);
   const [menuOpen, setMenuOpen] = useState(false);
   const [renaming, setRenaming] = useState(false);
+  const [sharing, setSharing] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [showJump, setShowJump] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -88,10 +90,17 @@ function ChatView({ chatId }: { chatId: string }) {
   const last = messages[messages.length - 1];
   const followKey = `${messages.length}:${last?.content.length ?? 0}:${last?.status ?? ""}`;
 
-  // Open at the latest message.
+  // Open at the latest message, or at the one a search result points to (#m-<id>).
   useLayoutEffect(() => {
     const el = scrollRef.current;
-    if (el) el.scrollTop = el.scrollHeight;
+    if (!el) return;
+    const found = window.location.hash.startsWith("#m-") ? document.getElementById(window.location.hash.slice(1)) : null;
+    if (found) {
+      stickToBottom.current = false;
+      found.scrollIntoView();
+    } else {
+      el.scrollTop = el.scrollHeight;
+    }
   }, [state]);
 
   // Follow a streaming reply, unless the reader scrolled up.
@@ -140,6 +149,7 @@ function ChatView({ chatId }: { chatId: string }) {
               <div className="truncate text-xs text-muted">
                 {chatModel.name}
                 {chat.pinned && ` · ${t("chat.pinned")}`}
+                {chat.sharedBy && ` · ${t("chat.sharedBy", { name: chat.sharedBy })}`}
               </div>
             </div>
           </div>
@@ -186,6 +196,17 @@ function ChatView({ chatId }: { chatId: string }) {
             >
               {chat.pinned ? t("chat.unpin") : t("chat.pin")}
             </MenuItem>
+            {messages.length > 0 && !streaming && (
+              <MenuItem
+                icon={<Share2 className="size-4" />}
+                onClick={() => {
+                  setMenuOpen(false);
+                  setSharing(true);
+                }}
+              >
+                {t("chat.share")}
+              </MenuItem>
+            )}
             <MenuItem
               danger
               icon={<Trash2 className="size-4" />}
@@ -219,7 +240,9 @@ function ChatView({ chatId }: { chatId: string }) {
               </div>
             )}
             {messages.map((m, i) => (
-              <ChatMessage key={m.id} chatId={chat.id} message={m} isLatest={m.role === "assistant" && i === messages.length - 1} />
+              <div key={m.id} id={`m-${m.id}`} className="scroll-mt-4">
+                <ChatMessage chatId={chat.id} message={m} isLatest={m.role === "assistant" && i === messages.length - 1} />
+              </div>
             ))}
           </div>
         </div>
@@ -255,6 +278,8 @@ function ChatView({ chatId }: { chatId: string }) {
           />
         </div>
       </div>
+
+      {sharing && <ShareDialog chatId={chat.id} onClose={() => setSharing(false)} />}
 
       {renaming && (
         <Modal open onClose={() => setRenaming(false)} title={t("chat.renameTitle")}>

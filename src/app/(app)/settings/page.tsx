@@ -5,6 +5,7 @@ import { Check } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { type ReactNode, useMemo, useState } from "react";
 
+import { AboutMe } from "@/components/about-me";
 import { ModelAvatar, ProfileAvatar } from "@/components/avatars";
 import { ProfileEditor } from "@/components/profile-editor";
 import { UsagePanel } from "@/components/usage";
@@ -362,6 +363,10 @@ export default function SettingsPage() {
                 onChange={(language) => void updateProfile(profile.id, { language }).catch(() => undefined)}
               />
             </div>
+          </Section>
+
+          <Section title={t("about.title")} help={t("about.help")}>
+            <AboutMe key={profile.id} />
           </Section>
 
           {profile.isAdmin && (

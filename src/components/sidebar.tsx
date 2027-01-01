@@ -7,21 +7,22 @@ import clsx from "clsx";
 import { Compass, GripVertical, MoreHorizontal, PanelLeftClose, Pencil, Pin, PinOff, Plus, Search, Settings, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { type CSSProperties, type ReactNode, useCallback, useMemo, useRef, useState } from "react";
+import { type CSSProperties, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { ModelAvatar, ProfileAvatar } from "@/components/avatars";
 import { Logo } from "@/components/logo";
 import { MenuItem } from "@/components/popover";
 import { ConfirmDialog, IconButton, PRESS } from "@/components/ui";
+import { api } from "@/lib/api";
 import { APP_NAME } from "@/lib/config";
 import { useDismiss, useNow } from "@/lib/hooks";
 import { useT } from "@/lib/i18n";
 import { track } from "@/lib/analytics";
 import { getModel } from "@/lib/models";
 import { useActiveProfile, useAppStore } from "@/lib/store";
-import type { Chat } from "@/lib/types";
-import { groupByRecency } from "@/lib/util";
+import type { Chat, SearchHit } from "@/lib/types";
+import { foldText, groupByRecency } from "@/lib/util";
 
 /** `hide`: the button that puts the sidebar away (desktop) or closes the drawer (phone). */
 export function Sidebar({
@@ -42,8 +43,8 @@ export function Sidebar({
 
   const { pinned, groups } = useMemo(() => {
     if (!profile) return { pinned: [], groups: [] };
-    const q = query.trim().toLowerCase();
-    const mine = chats.filter((c) => c.profileId === profile.id && (!q || c.title.toLowerCase().includes(q)));
+    const q = foldText(query.trim());
+    const mine = chats.filter((c) => c.profileId === profile.id && (!q || foldText(c.title).includes(q)));
     return {
       // Pinned chats on top, in the order people dragged them to; everything else by recency.
       pinned: mine.filter((c) => c.pinned).sort((a, b) => (a.pinOrder ?? 0) - (b.pinOrder ?? 0)),
@@ -53,6 +54,7 @@ export function Sidebar({
       ),
     };
   }, [chats, profile, query, now]);
+  const hits = useMessageSearch(query.trim());
 
   if (!profile) return null;
 
@@ -124,8 +126,11 @@ export function Sidebar({
             </section>
           ))}
           {groups.length === 0 && pinned.length === 0 && (
-            <p className="px-3 py-6 text-center text-sm text-muted">{query ? t("nav.noMatch") : t("nav.empty")}</p>
+            <p className={clsx("px-3 text-center text-sm text-muted", hits.length ? "py-3" : "py-6")}>
+              {query ? t(hits.length ? "nav.noTitleMatch" : "nav.noMatch") : t("nav.empty")}
+            </p>
           )}
+          <MessageHits hits={hits} chats={chats} onNavigate={onNavigate} />
         </nav>
       </div>
 
@@ -158,6 +163,65 @@ export function Sidebar({
         </Link>
       </div>
     </div>
+  );
+}
+
+const NO_HITS: SearchHit[] = [];
+
+/** Looks inside the messages (on the server) once typing pauses. */
+function useMessageSearch(query: string): SearchHit[] {
+  const [result, setResult] = useState<{ query: string; hits: SearchHit[] }>({ query: "", hits: NO_HITS });
+  const wanted = query.length >= 2 ? query : "";
+  useEffect(() => {
+    if (!wanted) return;
+    const abort = new AbortController();
+    const timer = setTimeout(() => {
+      api<{ hits: SearchHit[] }>(`/api/chats/search?q=${encodeURIComponent(wanted)}`, { signal: abort.signal }).then(
+        ({ hits }) => setResult({ query: wanted, hits }),
+        () => undefined, // typing went on, or offline: titles still filter
+      );
+    }, 300);
+    return () => {
+      clearTimeout(timer);
+      abort.abort();
+    };
+  }, [wanted]);
+  // While a longer query is on its way, the previous results stay up instead of flickering.
+  return wanted && result.query && wanted.startsWith(result.query.slice(0, 2)) ? result.hits : NO_HITS;
+}
+
+function MessageHits({ hits, chats, onNavigate }: { hits: SearchHit[]; chats: Chat[]; onNavigate?: () => void }) {
+  const t = useT();
+  const shown = hits.flatMap((hit) => {
+    const chat = chats.find((c) => c.id === hit.chatId);
+    return chat ? [{ hit, chat }] : [];
+  });
+  if (!shown.length) return null;
+  return (
+    <section className="mt-3">
+      <h3 className="px-2 pb-1 text-xs font-medium text-muted">{t("nav.inMessages")}</h3>
+      <ul>
+        {shown.map(({ hit, chat }) => (
+          <li key={hit.messageId}>
+            <Link
+              href={`/chat/${chat.id}#m-${hit.messageId}`}
+              onClick={() => {
+                track("search_open");
+                onNavigate?.();
+              }}
+              className="block rounded-lg px-2 py-2 hover:bg-surface-2"
+            >
+              <span className="block truncate text-sm">{chat.title}</span>
+              <span className="line-clamp-2 break-words text-xs text-muted">
+                {hit.before}
+                <mark className="bg-accent-soft font-medium text-text">{hit.match}</mark>
+                {hit.after}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -308,7 +372,10 @@ function ChatItem({
         )}
       >
         <ModelAvatar model={model} size={20} />
-        <span className="truncate">{chat.title}</span>
+        <span className={clsx("truncate", chat.unseen && "font-semibold")}>{chat.title}</span>
+        {chat.unseen && (
+          <span className="shrink-0 rounded-full bg-accent-strong px-2 py-0.5 text-xs font-medium text-accent-fg">{t("nav.new")}</span>
+        )}
       </Link>
       <button
         ref={triggerRef}

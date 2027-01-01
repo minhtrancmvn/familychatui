@@ -2,6 +2,13 @@
 
 Every merge to `main` deploys automatically and gets an entry here, newest first. Versions follow `package.json`: new features bump the minor number, fixes the patch number.
 
+## 0.18.0 (2027-01-02)
+
+- **"About me" in Settings.** Write a short note once, like "I'm diabetic, keep answers short", and the AI keeps it in mind in every chat. Only your own profile shows it; set a PIN if you don't want others opening your profile.
+- **Search looks inside messages.** Type a word in the search box and it also finds old answers, not only chat titles. Accents don't matter: "an com" finds "ăn cơm". Tap a result to jump to that message.
+- **Share with someone at home.** Tap Share under an answer, or in a chat's ⋯ menu, and pick a person. They get their own copy, marked "New".
+- An app left open now catches up when you come back to it, so shared chats show up without a reload.
+
 ## 0.17.1 (2027-01-02)
 
 - **Chats are now backed up every night.** The server keeps the last 14 nights, and the owner's Mac collects a copy each day it's on and keeps the last 30. If the server ever breaks, chats and profiles can be brought back.

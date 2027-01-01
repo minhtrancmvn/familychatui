@@ -53,7 +53,8 @@ export async function capabilitiesFor(modelId: string): Promise<Capabilities> {
 
 const PICTURE_MODEL = MODELS.find((m) => m.image)?.name;
 
-function systemPrompt(): string {
+/** `about`: the person's own "About me" note from Settings, or "". */
+function systemPrompt(about: string): string {
   const today = new Date().toISOString().slice(0, 10);
   return [
     "You are a helpful assistant in a private family chat app.",
@@ -70,6 +71,11 @@ function systemPrompt(): string {
     // Text models can't draw; without this they "edit" a picture in words ("Done, the house is now blue").
     ...(PICTURE_MODEL
       ? [`You can't make or change pictures. If asked to, say so briefly and suggest picking "${PICTURE_MODEL}" in the model menu.`]
+      : []),
+    ...(about
+      ? [
+          `The user wrote this note about themselves and how they like answers. Follow it where it matters, and don't bring it up otherwise:\n${fenced(about)}`,
+        ]
       : []),
   ].join(" ");
 }
@@ -153,6 +159,7 @@ function addSource(list: Source[], url: unknown, title: unknown): boolean {
 async function* viaResponses(
   modelId: string,
   history: HistoryMessage[],
+  about: string,
   caps: Capabilities,
   signal: AbortSignal,
 ): AsyncGenerator<ReplyEvent> {
@@ -174,7 +181,7 @@ async function* viaResponses(
     body: JSON.stringify({
       model: modelId,
       stream: true,
-      instructions: systemPrompt(),
+      instructions: systemPrompt(about),
       input,
       ...(caps.search ? { tools: [{ type: "web_search" }] } : {}),
     }),
@@ -223,11 +230,12 @@ async function* viaResponses(
 async function* viaChatCompletions(
   modelId: string,
   history: HistoryMessage[],
+  about: string,
   caps: Capabilities,
   signal: AbortSignal,
 ): AsyncGenerator<ReplyEvent> {
   const messages = [
-    { role: "system", content: systemPrompt() },
+    { role: "system", content: systemPrompt(about) },
     ...history.map((m) => {
       const text = textOf(m, caps.vision);
       const pics = m.role === "user" ? images(m, caps.vision) : [];
@@ -368,8 +376,13 @@ export async function generateTitle(question: string, answer: string): Promise<s
 }
 
 /** Streams one reply. Codex models go through /v1/responses so web-search sources come back structured. */
-export async function* streamReply(modelId: string, history: HistoryMessage[], signal: AbortSignal): AsyncGenerator<ReplyEvent> {
+export async function* streamReply(
+  modelId: string,
+  history: HistoryMessage[],
+  about: string,
+  signal: AbortSignal,
+): AsyncGenerator<ReplyEvent> {
   const caps = await capabilitiesFor(modelId);
-  if (modelId.startsWith("cx/")) yield* viaResponses(modelId, history, caps, signal);
-  else yield* viaChatCompletions(modelId, history, caps, signal);
+  if (modelId.startsWith("cx/")) yield* viaResponses(modelId, history, about, caps, signal);
+  else yield* viaChatCompletions(modelId, history, about, caps, signal);
 }

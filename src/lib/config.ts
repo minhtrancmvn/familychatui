@@ -21,6 +21,9 @@ export const RECAPTCHA_ACTION = "login";
  */
 export const DESKTOP_MEDIA = "(min-width: 48rem) and (min-height: 32rem)";
 
+/** Longest "About me" note, which goes along with every message. */
+export const MAX_ABOUT_CHARS = 1000;
+
 /** Chats with no new message for this many days are deleted, unless kept forever. */
 export const CHAT_RETENTION_DAYS = 90;
 
