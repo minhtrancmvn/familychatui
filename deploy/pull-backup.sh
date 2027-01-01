@@ -13,7 +13,7 @@ mkdir -p "$DIR"
 tmp="$(mktemp -d "$DIR/.pull.XXXXXX")"
 trap 'rm -rf "$tmp"' EXIT
 
-ssh -i "$KEY" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=15 "$HOST" >"$tmp/stream"
+ssh -T -i "$KEY" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=15 "$HOST" >"$tmp/stream"
 name="$(head -n 1 "$tmp/stream")"
 [[ "$name" =~ ^familychatui-[0-9]{8}-[0-9]{4}\.sqlite\.gz$ ]] || { printf 'Unexpected answer from the server\n' >&2; exit 1; }
 tail -n +2 "$tmp/stream" >"$tmp/$name"
