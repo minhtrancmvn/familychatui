@@ -2,6 +2,10 @@
 
 Every merge to `main` deploys automatically and gets an entry here, newest first. Versions follow `package.json`: new features bump the minor number, fixes the patch number.
 
+## 0.20.1 (2027-01-02)
+
+- Nothing changes in the app. Updates can go out again: the new design files in `design/` had stopped them.
+
 ## 0.20.0 (2027-01-02)
 
 - **Speak instead of typing.** Tap the microphone next to Send, talk, then tap the check mark. Your words appear in the message box, so you can fix them before sending. It understands Vietnamese and English. One recording can be up to 5 minutes.

@@ -50,6 +50,7 @@ Private, Poe-style chat app for the owner's family. Its only model provider is a
 
 ## Conventions
 
+- `design/` is the design studio's project, not part of the app. It is left out of `tsconfig.json` because it imports `@studio/*`, which only exists where the studio is installed (CI doesn't have it); `design-studio typecheck` checks it.
 - Model ids are the exact 9router ids. Display names, descriptions and default visibility live in `src/lib/models.ts`.
 - Never call 9router from the browser. The backend calls `http://127.0.0.1:20128/v1` server-side, and the API key stays on the server.
 - Replies run detached from the request (`src/server/replies.ts`): a dropped connection doesn't stop them; only Stop does. Codex models (`cx/*`) go through `/v1/responses` with `web_search` for structured sources; others through `/v1/chat/completions`.
