@@ -289,6 +289,21 @@ async function fileCanvas(page, prefix) {
   step(`${prefix}: a file in a reply opens in the canvas, runs sandboxed, downloads and keeps an edit made by hand`);
 }
 
+/** A reply is read aloud, and a second tap stops it. */
+async function readAloud(page, prefix) {
+  await page.goto(`${BASE}/`);
+  await chat(page, prefix, "Count from 1 to 150 in words of digits: reply with the numbers 1 to 150, separated by commas.");
+  const [spoken] = await Promise.all([
+    page.waitForResponse((res) => res.url().endsWith("/api/voice/speak")),
+    page.getByRole("button", { name: "Read aloud" }).last().click(),
+  ]);
+  if (!spoken.ok()) throw new Error(`voice: HTTP ${spoken.status()}`);
+  await page.getByRole("button", { name: "Stop reading" }).click();
+  await page.getByRole("button", { name: "Read aloud" }).last().waitFor();
+  if (await page.getByText("Couldn't read this aloud").count()) throw new Error("voice: reading failed");
+  step(`${prefix}: a reply is read aloud and stops on a second tap`);
+}
+
 /** A 3D model in a reply is built from its script, shows in 3D and downloads as a binary STL with no gaps. */
 async function model3d(page, prefix) {
   await page.goto(`${BASE}/`);
@@ -576,6 +591,7 @@ async function desktop(browser) {
 
   await queue(page, "d");
   await fileCanvas(page, "d");
+  await readAloud(page, "d");
   await model3d(page, "d");
   await aboutAndSearch(page, "d");
 

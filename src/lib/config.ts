@@ -24,6 +24,9 @@ export const DESKTOP_MEDIA = "(min-width: 48rem) and (min-height: 32rem)";
 /** Longest "About me" note, which goes along with every message. */
 export const MAX_ABOUT_CHARS = 1000;
 
+/** Most characters sent to the voice service at once (it refuses somewhere between 200 and 250); longer replies are read piece by piece. */
+export const SPEECH_CHARS = 190;
+
 /** Chats with no new message for this many days are deleted, unless kept forever. */
 export const CHAT_RETENTION_DAYS = 90;
 
