@@ -2,6 +2,13 @@
 
 Every merge to `main` deploys automatically and gets an entry here, newest first. Versions follow `package.json`: new features bump the minor number, fixes the patch number.
 
+## 0.20.0 (2027-01-02)
+
+- **Speak instead of typing.** Tap the microphone next to Send, talk, then tap the check mark. Your words appear in the message box, so you can fix them before sending. It understands Vietnamese and English. One recording can be up to 5 minutes.
+- **Answers read aloud.** Tap Read aloud under an answer and a natural Vietnamese or English voice reads it. Tap Stop reading to end it. Code and files are skipped.
+- The first time, your phone asks if the app may use the microphone. Say yes.
+- Good to know: recordings go to ChatGPT to be written down, and the text of an answer goes to Microsoft's voice service when you tap Read aloud. The app keeps neither the recording nor the sound.
+
 ## 0.19.0 (2027-01-02)
 
 - **Ask for a PDF or a PowerPoint.** "Write this letter as a PDF" and "make a 5-slide presentation about walking, with speaker notes" now give real files. An open document or presentation also has a PDF button at the top. A PDF takes a few seconds to prepare.

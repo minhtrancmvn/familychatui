@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { ArrowUp, ChevronDown, Clock, FileText, LoaderCircle, Paperclip, Square, X } from "lucide-react";
+import { ArrowUp, Check, ChevronDown, Clock, FileText, LoaderCircle, Mic, Paperclip, Square, X } from "lucide-react";
 import { type ClipboardEvent, type KeyboardEvent, useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { ModelAvatar } from "@/components/avatars";
@@ -13,6 +13,8 @@ import { DESKTOP_MEDIA } from "@/lib/config";
 import { useT } from "@/lib/i18n";
 import { track } from "@/lib/analytics";
 import { getModel } from "@/lib/models";
+import { stopReading } from "@/lib/read-aloud";
+import { useRecorder } from "@/lib/recorder";
 import { useAppStore, useVisibleModels } from "@/lib/store";
 import type { Attachment, OutgoingAttachment, QueuedMessage } from "@/lib/types";
 import { formatBytes, uid } from "@/lib/util";
@@ -71,6 +73,23 @@ export function Composer({
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const objectUrls = useRef(new Set<string>());
+
+  const voice = useRecorder(
+    (spoken, seconds) => {
+      track("voice_input", { seconds });
+      // Added to what is already written, ready to check before sending.
+      setText((before) => (before.trim() ? `${before.trimEnd()} ${spoken}` : spoken));
+      requestAnimationFrame(() => {
+        const el = textareaRef.current;
+        if (!el) return;
+        resize();
+        el.scrollTop = el.scrollHeight;
+        setCaret(el.value.length);
+        if (window.matchMedia(DESKTOP_MEDIA).matches) el.focus();
+      });
+    },
+    (problem) => setNotice(t(`voice.${problem}`)),
+  );
 
   // Focus on desktop only; on phones it would pop the keyboard over the conversation.
   useEffect(() => {
@@ -422,7 +441,39 @@ export function Composer({
           className="block max-h-[220px] w-full resize-none bg-transparent px-4 pb-1 pt-3.5 text-[15px] leading-6 outline-none placeholder:text-muted"
         />
 
-        <div className="flex items-center gap-1 px-2 pb-2">
+        {voice.state !== "idle" && (
+          <div className="flex items-center gap-2 px-2 pb-2">
+            <IconButton label={t("voice.cancel")} onClick={voice.cancel}>
+              <X className="size-[18px]" />
+            </IconButton>
+            <p role="status" className="flex min-w-0 flex-1 items-center gap-2 text-sm">
+              {voice.state === "recording" ? (
+                <span className="size-2.5 shrink-0 animate-pulse rounded-full bg-danger" aria-hidden />
+              ) : (
+                <LoaderCircle className="size-4 shrink-0 animate-spin text-muted" aria-hidden />
+              )}
+              <span className="truncate">{t(voice.state === "recording" ? "voice.recording" : voice.state === "writing" ? "voice.writing" : "voice.starting")}</span>
+              {voice.state === "recording" && (
+                <span aria-hidden className="tabular-nums text-muted">
+                  {Math.floor(voice.seconds / 60)}:{String(voice.seconds % 60).padStart(2, "0")}
+                </span>
+              )}
+            </p>
+            {voice.state === "recording" && (
+              <button
+                type="button"
+                aria-label={t("voice.finish")}
+                title={t("voice.finish")}
+                onClick={voice.finish}
+                className={clsx("inline-flex size-11 items-center justify-center rounded-full bg-accent text-accent-fg hover:bg-accent-hover md:size-9", PRESS)}
+              >
+                <Check className="size-5" />
+              </button>
+            )}
+          </div>
+        )}
+        {/* Hidden, not removed, while recording: the file picker and the chosen model stay. */}
+        <div className={clsx("flex items-center gap-1 px-2 pb-2", voice.state !== "idle" && "hidden")}>
           <IconButton label={t("composer.attach")} onClick={() => fileRef.current?.click()} disabled={drafts.length >= MAX_ATTACHMENTS}>
             <Paperclip className="size-[18px]" />
           </IconButton>
@@ -448,7 +499,7 @@ export function Composer({
                 aria-haspopup="menu"
                 aria-expanded={menuOpen}
                 onClick={() => setMenuOpen((v) => !v)}
-                className={clsx("inline-flex h-11 max-w-[14rem] items-center gap-2 rounded-full pl-1.5 pr-2.5 text-sm font-medium hover:bg-surface-2 md:h-9", PRESS)}
+                className={clsx("inline-flex h-11 max-w-[9.5rem] items-center gap-2 rounded-full pl-1.5 pr-2.5 text-sm font-medium hover:bg-surface-2 md:h-9 md:max-w-[14rem]", PRESS)}
               >
                 <ModelAvatar model={model} size={24} />
                 <span className="truncate">{model.name}</span>
@@ -467,6 +518,20 @@ export function Composer({
             />
           </Popover>
           <div className="flex-1" />
+          {/* A narrow phone has no room for three buttons here. */}
+          {voice.supported && !(streaming && hasContent) && (
+            <IconButton
+              label={t("voice.start")}
+              className="rounded-full"
+              onClick={() => {
+                setNotice(null);
+                stopReading();
+                void voice.start();
+              }}
+            >
+              <Mic className="size-[18px]" />
+            </IconButton>
+          )}
           {streaming && (
             <button
               type="button"

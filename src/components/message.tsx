@@ -1,8 +1,8 @@
 "use client";
 
 import clsx from "clsx";
-import { ChevronDown, Download, FileText, Globe, ImageIcon, RefreshCw, Share2 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { ChevronDown, Download, FileText, Globe, ImageIcon, RefreshCw, Share2, Square, Volume2 } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 
 import { ModelAvatar } from "@/components/avatars";
 import { Lightbox } from "@/components/lightbox";
@@ -14,6 +14,7 @@ import { ShareDialog } from "@/components/share-dialog";
 import { track } from "@/lib/analytics";
 import { getModel } from "@/lib/models";
 import { useT } from "@/lib/i18n";
+import { readAloud, stopReading, useReading } from "@/lib/read-aloud";
 import { regenerate } from "@/lib/runner";
 import type { Attachment, Message } from "@/lib/types";
 import { formatBytes } from "@/lib/util";
@@ -176,6 +177,10 @@ export function ChatMessage({ chatId, message, isLatest }: { chatId: string; mes
   const t = useT();
   const [retryOpen, setRetryOpen] = useState(false);
   const [sharing, setSharing] = useState(false);
+  const reading = useReading();
+  const voice = reading?.messageId === message.id ? reading.state : null;
+  // Left the chat, or the reply is being written again.
+  useEffect(() => () => stopReading(message.id), [message.id, message.status]);
   const reply = useMemo(() => ({ chatId, messageId: message.id }), [chatId, message.id]);
 
   if (message.role === "user") {
@@ -236,6 +241,12 @@ export function ChatMessage({ chatId, message, isLatest }: { chatId: string; mes
           </div>
         )}
 
+        {voice === "failed" && (
+          <p role="alert" className="mt-1 text-xs text-danger">
+            {t("msg.readFailed")}
+          </p>
+        )}
+
         {!streaming && (
           <div
             className={clsx(
@@ -259,6 +270,20 @@ export function ChatMessage({ chatId, message, isLatest }: { chatId: string; mes
               ))
             ) : (
               <CopyButton text={message.content} className={actionClass} onCopied={() => track("reply_copy", { model: model.id })} />
+            )}
+            {message.content && pictures.length === 0 && (
+              <button
+                type="button"
+                className={actionClass}
+                onClick={() => {
+                  if (voice === "loading" || voice === "playing") return stopReading();
+                  track("read_aloud", { model: model.id });
+                  void readAloud(message.id, message.content);
+                }}
+              >
+                {voice === "loading" || voice === "playing" ? <Square className="size-3.5" fill="currentColor" /> : <Volume2 className="size-3.5" />}
+                {t(voice === "loading" || voice === "playing" ? "msg.stopReading" : "msg.readAloud")}
+              </button>
             )}
             {message.status === "done" && (
               <button type="button" className={actionClass} onClick={() => setSharing(true)}>
