@@ -5,6 +5,7 @@
 		}
     ],
     "settings": {
+        "git.autoRepositoryDetection": "subFolders",
         "window.zoomLevel": -1.5,
         "workbench.colorCustomizations": {
             "activityBar.activeBackground": "#ff7733",
