@@ -1,4 +1,4 @@
-/* global jscadModeling, Module, MANIFOLD_WASM */
+/* global jscadModeling, Module, MANIFOLD_WASM, LETTERS */
 // Runs a model script (JSCAD) in a Web Worker inside a sandboxed frame: see src/lib/model3d.ts. route.ts puts
 // JSCAD and Manifold in front of this file. In: the script. Out: { positions } (nine numbers per triangle,
 // in mm) or { error }.
@@ -8,7 +8,9 @@ self.onmessage = async ({ data: source }) => {
     const wasm = Uint8Array.from(atob(MANIFOLD_WASM), (c) => c.charCodeAt(0));
     const manifold = await Module({ wasmBinary: wasm.buffer });
     manifold.setup();
-    patchBooleans(manifold);
+    const toSolid = patchBooleans(manifold);
+    patchHullChain();
+    addLettering(manifold, toSolid);
     const positions = trianglesOf(runScript(source));
     self.postMessage({ positions }, [positions.buffer]);
   } catch (err) {
@@ -94,4 +96,48 @@ function patchBooleans({ Manifold, Mesh }) {
       }
     };
   }
+  return toSolid;
+}
+
+/** JSCAD joins a chain of hulls with its own union, which brings the gaps back: join them with ours. */
+function patchHullChain() {
+  const { booleans, geometries, hulls } = jscadModeling;
+  const original = hulls.hullChain;
+  hulls.hullChain = (...args) => {
+    const shapes = args.flat(Infinity);
+    if (shapes.length < 2 || !shapes.every((g) => geometries.geom3.isA(g))) return original(...args);
+    return booleans.union(shapes.slice(1).map((shape, i) => hulls.hull(shapes[i], shape)));
+  };
+}
+
+/**
+ * text.textSolid({ input, size, height }): raised lettering with every Vietnamese accent, which JSCAD's own font
+ * lacks. `size` is the height of a capital letter and `height` the thickness, in mm. It is centered on X and Y and
+ * stands on z = 0.
+ */
+function addLettering({ CrossSection }, toSolid) {
+  jscadModeling.text.textSolid = ({ input, size = 10, height = 2 } = {}) => {
+    if (!(size > 0) || !(height > 0)) throw new Error("textSolid: size and height must be above 0");
+    const scale = size / LETTERS.cap;
+    const contours = [];
+    String(input ?? "").normalize("NFC").split("\n").forEach((line, row) => {
+      // A character without an outline, such as an emoji, is left out.
+      const letters = Array.from(line, (c) => LETTERS.letters[c]).filter(Boolean);
+      let x = -letters.reduce((sum, [advance]) => sum + advance, 0) / 2;
+      const y = -row * LETTERS.cap * 1.8;
+      for (const [advance, ...outlines] of letters) {
+        for (const o of outlines) {
+          const points = [];
+          for (let i = 0; i < o.length; i += 2) points.push([(o[i] + x) * scale, (o[i + 1] + y) * scale]);
+          contours.push(points);
+        }
+        x += advance;
+      }
+    });
+    if (!contours.length) throw new Error(`textSolid: no letters in "${input}"`);
+    const flat = new CrossSection(contours);
+    if (flat.isEmpty()) throw new Error("textSolid: the letters came out empty");
+    const { min, max } = flat.bounds();
+    return toSolid(flat.translate([-(min[0] + max[0]) / 2, -(min[1] + max[1]) / 2]).extrude(height));
+  };
 }

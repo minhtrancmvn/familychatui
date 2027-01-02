@@ -2,10 +2,11 @@
 
 import clsx from "clsx";
 import { ChevronDown, Download, FileText, Globe, ImageIcon, RefreshCw, Share2 } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 import { ModelAvatar } from "@/components/avatars";
 import { Lightbox } from "@/components/lightbox";
+import { ReplyContext } from "@/components/canvas";
 import { CopyButton, Markdown } from "@/components/markdown";
 import { ModelMenu } from "@/components/model-menu";
 import { Popover } from "@/components/popover";
@@ -175,6 +176,7 @@ export function ChatMessage({ chatId, message, isLatest }: { chatId: string; mes
   const t = useT();
   const [retryOpen, setRetryOpen] = useState(false);
   const [sharing, setSharing] = useState(false);
+  const reply = useMemo(() => ({ chatId, messageId: message.id }), [chatId, message.id]);
 
   if (message.role === "user") {
     const attachments = message.attachments ?? [];
@@ -215,7 +217,9 @@ export function ChatMessage({ chatId, message, isLatest }: { chatId: string; mes
         ) : (
           <div className="inline-block max-w-full rounded-[22px] rounded-tl-md bg-bubble-bot px-4 py-3 text-[15px]">
             {message.content ? (
-              <Markdown text={message.content} streaming={streaming} />
+              <ReplyContext value={reply}>
+                <Markdown text={message.content} streaming={streaming} />
+              </ReplyContext>
             ) : streaming ? (
               message.sources ? <Searching /> : <TypingDots />
             ) : (

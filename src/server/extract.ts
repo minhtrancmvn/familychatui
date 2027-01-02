@@ -103,6 +103,19 @@ async function impressText(dir: string, input: string): Promise<string> {
     .join("\n\n");
 }
 
+/** A Word or PowerPoint file as a PDF. */
+export async function officeToPdf(type: "docx" | "pptx", bytes: Uint8Array): Promise<Buffer> {
+  const dir = await mkdtemp(path.join(tmpdir(), "familychat-pdf-"));
+  try {
+    const input = path.join(dir, `input.${type}`);
+    await writeFile(input, bytes);
+    const out = await oneAtATime(() => soffice(dir, input, "pdf"));
+    return await readFile(path.join(out, "input.pdf"));
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+}
+
 function tidy(text: string): string {
   return text
     .replace(/^\uFEFF/, "")

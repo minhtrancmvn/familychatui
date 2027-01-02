@@ -524,6 +524,15 @@ export function resetReply(chatId: string, replyId: string, modelId: string): vo
   });
 }
 
+/** Replaces a finished reply's text, if it still is what the edit started from. */
+export function editReply(chatId: string, messageId: string, was: string, content: string): boolean {
+  return (
+    db()
+      .prepare("UPDATE messages SET content = ? WHERE id = ? AND chat_id = ? AND role = 'assistant' AND status != 'streaming' AND content = ?")
+      .run(content, messageId, chatId, was).changes === 1
+  );
+}
+
 export function saveReplyProgress(replyId: string, content: string): void {
   db().prepare("UPDATE messages SET content = ? WHERE id = ? AND status = 'streaming'").run(content, replyId);
 }

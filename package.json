@@ -1,6 +1,6 @@
 {
   "name": "familychatui",
-  "version": "0.18.0",
+  "version": "0.19.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -18,10 +18,12 @@
     "clsx": "^2.1.1",
     "docx": "^9.24.0",
     "highlight.js": "^11.12.0",
+    "jszip": "3.10.2",
     "katex": "0.19.1",
     "lucide-react": "^1.73.0",
     "manifold-3d": "4.0.0",
     "next": "16.4.6",
+    "pptxgenjs": "4.0.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-markdown": "^10.1.0",
@@ -47,6 +49,7 @@
     "typescript": "^5"
   },
   "overrides": {
-    "katex": "$katex"
+    "katex": "$katex",
+    "image-size": "2.4.0"
   }
 }
