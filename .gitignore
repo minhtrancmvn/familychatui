@@ -51,3 +51,4 @@ task_plan.md
 
 # local SQLite database and session secret
 /data/
+.design-studio/

@@ -1,0 +1,25 @@
+{
+  "title": "Familychatui",
+  "prefix": "familychatui",
+  "deploy": "familychatui-design",
+  "targets": [
+    "react-native",
+    "flutter"
+  ],
+  "stack": {
+    "react-native": {
+      "framework": "expo@58.1.5",
+      "react-native": "react-native@0.88.2",
+      "navigation": "@react-navigation/native@7.5.5",
+      "animation": "react-native-reanimated@4.7.1",
+      "gestures": "react-native-gesture-handler@3.3.0",
+      "svg": "react-native-svg@15.16.0",
+      "fonts": "expo-font@58.0.12"
+    },
+    "flutter": {
+      "framework": "flutter@3.50.4",
+      "navigation": "go_router@18.2.1",
+      "svg": "flutter_svg@2.6.0"
+    }
+  }
+}

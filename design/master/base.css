@@ -1,0 +1,7 @@
+/* Project-level base for rendering design-system frames (not part of the shipped tokens). */
+[data-frame-body], [data-frame-body] * { box-sizing: border-box; }
+[data-frame-body] { font-family: var(--familychatui-font-family-body), Roboto, sans-serif; color: var(--familychatui-color-text-normal); }
+[data-frame-body] button { font: inherit; margin: 0; }
+.gal { display: grid; gap: 20px 24px; padding: 32px; align-items: center; justify-items: start; }
+.gal-cap { font: 500 11px/14px Roboto, sans-serif; color: var(--familychatui-color-grey-500); }
+.gal-cap.col { justify-self: start; }

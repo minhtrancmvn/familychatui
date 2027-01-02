@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "design-studio": {
+      "command": "design-studio",
+      "args": [
+        "mcp"
+      ],
+      "env": {
+        "STUDIO_URL": "http://localhost:5173"
+      }
+    }
+  }
+}

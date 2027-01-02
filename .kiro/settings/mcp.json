@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "design-studio": {
+      "command": "design-studio",
+      "args": [
+        "mcp"
+      ],
+      "env": {
+        "STUDIO_URL": "http://localhost:5173"
+      },
+      "autoApprove": [
+        "read_design_link",
+        "get_overview",
+        "list_files",
+        "list_frames",
+        "list_flows",
+        "get_section",
+        "get_frame_spec",
+        "screenshot_frame",
+        "list_assets",
+        "list_components",
+        "list_tokens",
+        "get_token_file",
+        "check"
+      ]
+    }
+  }
+}
