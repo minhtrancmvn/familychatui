@@ -2,6 +2,11 @@
 
 Every merge to `main` deploys automatically and gets an entry here, newest first. Versions follow `package.json`: new features bump the minor number, fixes the patch number.
 
+## 0.20.2 (2027-01-02)
+
+- Nothing changes in the app.
+- For the owner: the design studio now holds the real app instead of the starter example. Every screen is there for phone and desktop with its states, along with the colours, type and components, notes for each screen, and a prototype you can click through from the family password to Settings.
+
 ## 0.20.1 (2027-01-02)
 
 - Nothing changes in the app. Updates can go out again: the new design files in `design/` had stopped them.

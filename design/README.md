@@ -1,20 +1,22 @@
 # Familychatui Design
 
-Started with `design-studio init familychatui`. Everything here is code; the studio (`design-studio dev`) draws it on a canvas, with an inspector, developer notes, flow maps and clickable prototypes.
+The app's real interface, drawn from `src/`: brand tokens, components, every screen with its states on phone and desktop, specs, flows and a clickable prototype of the whole app. Sample people and chats are made up. Everything here is code; the studio (`design-studio dev`) draws it on a canvas, with an inspector, developer notes, flow maps and clickable prototypes.
 
 | | |
 |---|---|
-| `tokens.json` | The design tokens (source of truth). Edit it, then `design-studio tokens`; never edit `generated/`. The starter values are placeholders: replace them with the brand's. |
+| `tokens.json` | The design tokens (source of truth). Names and values are those of `src/app/globals.css`, with the dark theme under `dark`. Edit it, then `design-studio tokens`; never edit `generated/`. |
 | `studio.json` | The project's title, the prefix of its token names (`--familychatui-color-…`, Flutter and Swift `<Prefix>Colors`), its Cloudflare Pages project and `targets`: the platforms developers build it in (`react`, `nextjs`, `react-native`, `flutter`, `swift`, `email`, `hono`). Targets pick the inspector's copy formats and what the developer notes cover. Optional `icon`: the project's logo (`"icon": "assets/logo.svg"`, square) in the browser tab and the sidebar, instead of the studio's. |
-| `master/` | `ds.ts` (token helpers), the Foundations pages drawn from the tokens, the prototype player's toast and dialog. |
-| `screens/` | Screens as components, their canvas frames (`frames.tsx`) and developer notes (`*.md`). |
+| `master/` | `ds.ts` (token helpers), the Foundations pages drawn from the tokens, the component gallery, the prototype player's toast and dialog. |
+| `components/` | The app's components. `App.tsx` holds the frame: device, theme, language and the state screens share. |
+| `data/` | The sample family and chats (`family.ts`). `app.json` and `icons.json` are copied from the app by `node scripts/design-sync.mjs`: run it after changing UI texts, models or icons, never edit them by hand. |
+| `screens/` | Screens as components, their canvas frames (`phone.frames.tsx`, `desktop.frames.tsx`) and developer notes (`*.md`). |
 | `flows.ts` | Prototype flows over the frames. |
 | `prototypes/` | Interactive prototypes over the same screens. |
 | `assets/` | Images. |
 | `concepts/` | Concept pages: clickable pages to agree layout and style before the design screens. Listed in `concepts/index.ts`; open at `/concept/<id>`. |
 | `project.ts` | The project: its files (master, one per app / platform / role) and what they contain. |
 
-The rules for generating designs are in the workspace's `AGENTS.md`. Delete the example screens (`screens/Example.*`) when the first real screen is in.
+The rules for generating designs are in the workspace's `AGENTS.md`.
 
 ## Sample prompts
 
@@ -36,7 +38,7 @@ Replace the <…> parts. Give a copied frame link (right-click a frame > Copy li
 > Read <PRD path> and design the <module>: every screen with its states, notes for developers, and one flow through the main journey.
 
 **Create a page**
-> Add a page "<Settings>" to the App file: <what is on it>. Draw it as frames (default and empty), with notes and a hotspot from Home.
+> Add a page "<Settings>" to the Phone file: <what is on it>. Draw it as frames (default and empty), with notes and a hotspot from Home.
 
 **Create a subpage**
 > Add a subpage "<Change password>" to <Settings> (`<link>`): opened from its "<Change password>" row, with back. Fields: <…>. Validation: <…>. Add it to the flow and give it a spec.

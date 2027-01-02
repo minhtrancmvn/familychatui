@@ -1,0 +1,252 @@
+/* Generated from design/tokens.json by scripts/build-tokens.mjs. Do not edit. (Tailwind v4) */
+@import "./tokens.css";
+@theme {
+  --color-bg: var(--familychatui-color-bg);
+  --color-sidebar: var(--familychatui-color-sidebar);
+  --color-surface: var(--familychatui-color-surface);
+  --color-surface-2: var(--familychatui-color-surface-2);
+  --color-surface-3: var(--familychatui-color-surface-3);
+  --color-border: var(--familychatui-color-border);
+  --color-text: var(--familychatui-color-text);
+  --color-muted: var(--familychatui-color-muted);
+  --color-accent: var(--familychatui-color-accent);
+  --color-accent-hover: var(--familychatui-color-accent-hover);
+  --color-accent-strong: var(--familychatui-color-accent-strong);
+  --color-accent-strong-hover: var(--familychatui-color-accent-strong-hover);
+  --color-accent-soft: var(--familychatui-color-accent-soft);
+  --color-accent-text: var(--familychatui-color-accent-text);
+  --color-accent-fg: var(--familychatui-color-accent-fg);
+  --color-bubble-user: var(--familychatui-color-bubble-user);
+  --color-bubble-user-fg: var(--familychatui-color-bubble-user-fg);
+  --color-bubble-bot: var(--familychatui-color-bubble-bot);
+  --color-danger: var(--familychatui-color-danger);
+  --color-chart: var(--familychatui-color-chart);
+  --color-overlay: var(--familychatui-color-overlay);
+  --color-dark-bg: var(--familychatui-color-dark-bg);
+  --color-dark-sidebar: var(--familychatui-color-dark-sidebar);
+  --color-dark-surface: var(--familychatui-color-dark-surface);
+  --color-dark-surface-2: var(--familychatui-color-dark-surface-2);
+  --color-dark-surface-3: var(--familychatui-color-dark-surface-3);
+  --color-dark-border: var(--familychatui-color-dark-border);
+  --color-dark-text: var(--familychatui-color-dark-text);
+  --color-dark-muted: var(--familychatui-color-dark-muted);
+  --color-dark-accent: var(--familychatui-color-dark-accent);
+  --color-dark-accent-hover: var(--familychatui-color-dark-accent-hover);
+  --color-dark-accent-strong: var(--familychatui-color-dark-accent-strong);
+  --color-dark-accent-strong-hover: var(--familychatui-color-dark-accent-strong-hover);
+  --color-dark-accent-soft: var(--familychatui-color-dark-accent-soft);
+  --color-dark-accent-text: var(--familychatui-color-dark-accent-text);
+  --color-dark-accent-fg: var(--familychatui-color-dark-accent-fg);
+  --color-dark-bubble-user: var(--familychatui-color-dark-bubble-user);
+  --color-dark-bubble-user-fg: var(--familychatui-color-dark-bubble-user-fg);
+  --color-dark-bubble-bot: var(--familychatui-color-dark-bubble-bot);
+  --color-dark-danger: var(--familychatui-color-dark-danger);
+  --color-dark-chart: var(--familychatui-color-dark-chart);
+  --color-dark-overlay: var(--familychatui-color-dark-overlay);
+  --color-code-bg: var(--familychatui-color-code-bg);
+  --color-code-header: var(--familychatui-color-code-header);
+  --color-code-text: var(--familychatui-color-code-text);
+  --color-code-muted: var(--familychatui-color-code-muted);
+  --color-code-keyword: var(--familychatui-color-code-keyword);
+  --color-code-string: var(--familychatui-color-code-string);
+  --color-code-name: var(--familychatui-color-code-name);
+  --color-code-attribute: var(--familychatui-color-code-attribute);
+  --color-code-comment: var(--familychatui-color-code-comment);
+  --color-profile-orange: var(--familychatui-color-profile-orange);
+  --color-profile-pink: var(--familychatui-color-profile-pink);
+  --color-profile-sky: var(--familychatui-color-profile-sky);
+  --color-profile-green: var(--familychatui-color-profile-green);
+  --color-profile-violet: var(--familychatui-color-profile-violet);
+  --color-profile-yellow: var(--familychatui-color-profile-yellow);
+  --color-profile-red: var(--familychatui-color-profile-red);
+  --color-profile-teal: var(--familychatui-color-profile-teal);
+  --color-tile-logo: var(--familychatui-color-tile-logo);
+  --color-tile-ring: var(--familychatui-color-tile-ring);
+  --color-tile-initials: var(--familychatui-color-tile-initials);
+  --color-photo-bg: var(--familychatui-color-photo-bg);
+  --color-photo-text: var(--familychatui-color-photo-text);
+  --color-photo-button: var(--familychatui-color-photo-button);
+  --color-photo-scrim: var(--familychatui-color-photo-scrim);
+  --color-model3d-light: var(--familychatui-color-model3d-light);
+  --color-model3d-normal: var(--familychatui-color-model3d-normal);
+  --color-model3d-dark: var(--familychatui-color-model3d-dark);
+  --color-model3d-ink: var(--familychatui-color-model3d-ink);
+  --font-font-family-body: "Be Vietnam Pro";
+  --font-font-family-mono: "Geist Mono";
+  --radius-tail: var(--familychatui-radius-tail);
+  --radius-small: var(--familychatui-radius-small);
+  --radius-medium: var(--familychatui-radius-medium);
+  --radius-large: var(--familychatui-radius-large);
+  --radius-bubble: var(--familychatui-radius-bubble);
+  --radius-composer: var(--familychatui-radius-composer);
+  --radius-full: var(--familychatui-radius-full);
+  --shadow-small: var(--familychatui-shadow-small);
+  --shadow-menu: var(--familychatui-shadow-menu);
+  --shadow-picker: var(--familychatui-shadow-picker);
+  --shadow-dialog: var(--familychatui-shadow-dialog);
+  --ease-standard: var(--familychatui-motion-easing-standard);
+  --ease-out: var(--familychatui-motion-easing-out);
+  --ease-in-out: var(--familychatui-motion-easing-in-out);
+  --ease-linear: var(--familychatui-motion-easing-linear);
+}
+
+@utility typo-title-xl {
+  font-family: "Be Vietnam Pro";
+  font-weight: 600;
+  font-size: 36px;
+  line-height: 40px;
+}
+
+@utility typo-title-lg {
+  font-family: "Be Vietnam Pro";
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 36px;
+}
+
+@utility typo-title-md {
+  font-family: "Be Vietnam Pro";
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 32px;
+}
+
+@utility typo-number {
+  font-family: "Be Vietnam Pro";
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 32px;
+}
+
+@utility typo-key {
+  font-family: "Be Vietnam Pro";
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 28px;
+}
+
+@utility typo-heading-dialog {
+  font-family: "Be Vietnam Pro";
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 28px;
+}
+
+@utility typo-heading-section {
+  font-family: "Be Vietnam Pro";
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+@utility typo-heading-brand {
+  font-family: "Be Vietnam Pro";
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+@utility typo-lead-regular {
+  font-family: "Be Vietnam Pro";
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+@utility typo-lead-medium {
+  font-family: "Be Vietnam Pro";
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+@utility typo-message-regular {
+  font-family: "Be Vietnam Pro";
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+@utility typo-message-strong {
+  font-family: "Be Vietnam Pro";
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+@utility typo-message-heading {
+  font-family: "Be Vietnam Pro";
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 23px;
+}
+
+@utility typo-label-regular {
+  font-family: "Be Vietnam Pro";
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+@utility typo-label-medium {
+  font-family: "Be Vietnam Pro";
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+@utility typo-label-semibold {
+  font-family: "Be Vietnam Pro";
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+@utility typo-caption-regular {
+  font-family: "Be Vietnam Pro";
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+@utility typo-caption-medium {
+  font-family: "Be Vietnam Pro";
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+@utility typo-caption-semibold {
+  font-family: "Be Vietnam Pro";
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+@utility typo-code-block {
+  font-family: "Geist Mono";
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 21px;
+}
+
+@utility typo-code-inline {
+  font-family: "Geist Mono";
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 24px;
+}
+
+@utility typo-code-id {
+  font-family: "Geist Mono";
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+@utility typo-code-pin {
+  font-family: "Geist Mono";
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 28px;
+}

@@ -3,23 +3,20 @@
   "prefix": "familychatui",
   "deploy": "familychatui-design",
   "targets": [
-    "react-native",
-    "flutter"
+    "nextjs"
   ],
   "stack": {
-    "react-native": {
-      "framework": "expo@58.1.5",
-      "react-native": "react-native@0.88.2",
-      "navigation": "@react-navigation/native@7.5.5",
-      "animation": "react-native-reanimated@4.7.1",
-      "gestures": "react-native-gesture-handler@3.3.0",
-      "svg": "react-native-svg@15.16.0",
-      "fonts": "expo-font@58.0.12"
-    },
-    "flutter": {
-      "framework": "flutter@3.50.4",
-      "navigation": "go_router@18.2.1",
-      "svg": "flutter_svg@2.6.0"
+    "nextjs": {
+      "framework": "next@16.4.6",
+      "react": "react@19.3.0",
+      "styling": "tailwindcss@4.3.3",
+      "state": "zustand@5.1.0",
+      "icons": "lucide-react@1.73.0",
+      "markdown": "react-markdown@10.1.0",
+      "math": "katex@0.19.1",
+      "dragging": "@dnd-kit/sortable@10.0.0",
+      "3d": "three@0.188.0"
     }
-  }
+  },
+  "icon": "assets/logo.svg"
 }
