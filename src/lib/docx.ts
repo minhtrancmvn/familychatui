@@ -77,7 +77,7 @@ function blocks(nodes: RootContent[], ctx: Context): Array<Paragraph | Table> {
   return nodes.flatMap((node): Array<Paragraph | Table> => {
     switch (node.type) {
       case "heading":
-        return [new Paragraph({ heading: HEADINGS[node.depth - 1], children: runs(node.children) })];
+        return [new Paragraph({ heading: HEADINGS[node.depth - 1], spacing: { before: 200, after: 120 }, children: runs(node.children) })];
       case "paragraph":
         return [new Paragraph({ spacing: { after: 120 }, ...ctx.paragraph, children: runs(node.children) })];
       case "code":

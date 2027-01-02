@@ -3,9 +3,10 @@
  * language and a file name (```html quiz.html); such a block shows as a file card that opens in the canvas.
  * The file is the block's text, so it is stored, kept and deleted with the message.
  */
+import { errorFrom } from "./api";
 
-/** web: shown in a sandboxed frame. doc: Markdown, downloaded as Word. table: CSV. model: 3D (model3d.ts). code: text only. */
-export type FileKind = "web" | "doc" | "table" | "model" | "code";
+/** web: shown in a sandboxed frame. doc: Markdown, downloaded as Word or PDF. slides: Markdown, as PowerPoint or PDF. table: CSV. model: 3D (model3d.ts). code: text only. */
+export type FileKind = "web" | "doc" | "slides" | "table" | "model" | "code";
 
 export interface ReplyFile {
   name: string;
@@ -15,15 +16,16 @@ export interface ReplyFile {
 }
 
 const NAME = /^[^\\/:*?"<>|\u0000-\u001f]{1,100}\.[a-z0-9]{1,10}$/i;
-// Names a model may give a Markdown document; the download is a real .docx for all but .md.
+// Names a model may give a Markdown document; the download is a real .docx for all but .md and .pdf.
 const DOC_EXT = new Set(["md", "markdown", "docx", "doc", "odt", "rtf", "pdf"]);
+const SLIDES_EXT = new Set(["pptx", "ppt", "odp", "key"]);
 const TABLE_EXT = new Set(["csv", "tsv", "xlsx", "xls", "ods"]);
 const WEB_EXT = new Set(["html", "htm", "svg"]);
 // Names a model may give a 3D shape. A script under any of them is run and downloads as .stl.
 const MODEL_EXT = new Set(["stl", "jscad", "obj", "3mf", "glb", "gltf", "step", "stp", "ply", "blend", "fbx"]);
 const SCRIPT_LANG = new Set(["js", "javascript", "jscad"]);
 // Text saved under one of these names would be a broken file.
-const BINARY_EXT = new Set(["pptx", "ppt", "zip", "png", "jpg", "jpeg", "gif", "webp", "mp3", "mp4", "exe", "ipa", "apk", "3mf", "glb", "blend", "fbx"]);
+const BINARY_EXT = new Set(["zip", "png", "jpg", "jpeg", "gif", "webp", "mp3", "mp4", "exe", "ipa", "apk", "3mf", "glb", "blend", "fbx"]);
 
 function withExtension(name: string, ext: string): string {
   return `${name.slice(0, name.lastIndexOf("."))}.${ext}`;
@@ -46,10 +48,18 @@ export function replyFile(lang: string | undefined, meta: string | undefined, te
   if (BINARY_EXT.has(ext)) return null;
   if (WEB_EXT.has(ext)) return { name: given, kind: "web", lang: ext === "svg" ? "svg" : "html", text };
   if (DOC_EXT.has(ext)) {
-    return { name: ext === "md" || ext === "markdown" ? given : withExtension(given, "docx"), kind: "doc", lang: "markdown", text };
+    const keep = ext === "md" || ext === "markdown" || ext === "pdf";
+    return { name: keep ? given : withExtension(given, "docx"), kind: "doc", lang: "markdown", text };
   }
+  if (SLIDES_EXT.has(ext)) return { name: withExtension(given, "pptx"), kind: "slides", lang: "markdown", text };
   if (TABLE_EXT.has(ext)) return { name: ext === "tsv" ? given : withExtension(given, "csv"), kind: "table", lang: "csv", text };
   return { name: given, kind: "code", lang: language, text };
+}
+
+/** The same document in its other format: PDF for a Word or PowerPoint file, Word for a PDF. */
+export function otherFormat(file: ReplyFile): ReplyFile | null {
+  if (file.kind !== "doc" && file.kind !== "slides") return null;
+  return { ...file, name: withExtension(file.name, /\.pdf$/i.test(file.name) ? "docx" : "pdf") };
 }
 
 /** Rows of a CSV (or TSV) text: quoted cells may hold separators, line breaks and doubled quotes. */
@@ -110,9 +120,27 @@ export function frameDocument(file: ReplyFile): string {
 
 const MIME: Record<string, string> = { html: "text/html", htm: "text/html", svg: "image/svg+xml", csv: "text/csv", md: "text/markdown" };
 
+/** The server turns Office files into PDFs (LibreOffice), which takes a few seconds. */
+async function toPdf(type: "docx" | "pptx", office: Blob): Promise<Blob> {
+  const res = await fetch(`/api/files/pdf?type=${type}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/octet-stream" },
+    body: office,
+  });
+  if (!res.ok) throw await errorFrom(res);
+  return res.blob();
+}
+
 async function fileBlob(file: ReplyFile): Promise<Blob> {
   const ext = file.name.slice(file.name.lastIndexOf(".") + 1).toLowerCase();
-  if (ext === "docx") return (await import("./docx")).markdownToDocx(file.text);
+  if (file.kind === "slides") {
+    const deck = await (await import("./pptx")).markdownToPptx(file.text);
+    return ext === "pdf" ? toPdf("pptx", deck) : deck;
+  }
+  if (file.kind === "doc" && (ext === "docx" || ext === "pdf")) {
+    const document = await (await import("./docx")).markdownToDocx(file.text);
+    return ext === "pdf" ? toPdf("docx", document) : document;
+  }
   if (ext === "stl") {
     const { modelTriangles, stlBlob } = await import("./model3d");
     return stlBlob(await modelTriangles(file));

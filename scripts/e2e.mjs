@@ -275,9 +275,18 @@ async function fileCanvas(page, prefix) {
     page.getByRole("button", { name: "Download hello.html" }).filter({ visible: true }).last().click(),
   ]);
   if (download.suggestedFilename() !== "hello.html") throw new Error(`file: downloaded as ${download.suggestedFilename()}`);
+  // Edited by hand: the change shows at once and is still there after a reload.
+  await page.getByRole("button", { name: "Edit", exact: true }).click();
+  await page.getByRole("textbox", { name: "Text of hello.html" }).fill("<!doctype html><h1>Edited canvas</h1>");
+  await page.getByRole("button", { name: "Save changes" }).click();
+  const edited = page.frameLocator('iframe[title="hello.html"]').getByRole("heading", { name: "Edited canvas" });
+  await edited.waitFor();
+  await page.reload();
+  await card.click();
+  await edited.waitFor();
   await page.getByRole("button", { name: "Close file" }).click();
   await frame.waitFor({ state: "detached" });
-  step(`${prefix}: a file in a reply opens in the canvas, runs sandboxed and downloads`);
+  step(`${prefix}: a file in a reply opens in the canvas, runs sandboxed, downloads and keeps an edit made by hand`);
 }
 
 /** A 3D model in a reply is built from its script, shows in 3D and downloads as a binary STL with no gaps. */

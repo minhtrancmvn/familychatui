@@ -21,7 +21,7 @@ if [[ "$(id -u)" -eq 0 ]]; then
     exit 1
 fi
 
-sudo apt-get install -y -q --no-install-recommends poppler-utils libreoffice-writer-nogui libreoffice-calc-nogui libreoffice-impress-nogui >/dev/null
+sudo apt-get install -y -q --no-install-recommends poppler-utils libreoffice-writer-nogui libreoffice-calc-nogui libreoffice-impress-nogui fonts-liberation >/dev/null
 id familychat >/dev/null 2>&1 || sudo useradd --system --user-group --no-create-home --shell /usr/sbin/nologin familychat
 
 sudo install -d -o "$ADMIN" -g "$ADMIN" -m 755 "$ROOT" "$ROOT/releases" "$ROOT/deploy"

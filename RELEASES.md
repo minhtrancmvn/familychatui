@@ -2,6 +2,13 @@
 
 Every merge to `main` deploys automatically and gets an entry here, newest first. Versions follow `package.json`: new features bump the minor number, fixes the patch number.
 
+## 0.19.0 (2027-01-02)
+
+- **Ask for a PDF or a PowerPoint.** "Write this letter as a PDF" and "make a 5-slide presentation about walking, with speaker notes" now give real files. An open document or presentation also has a PDF button at the top. A PDF takes a few seconds to prepare.
+- **Change a file yourself.** Open it, tap Edit, change the text and tap Save changes. The AI sees your version the next time you ask for something.
+- **Names with accents on 3D models.** "A name tag that says Bà Nguyễn" now comes out with every accent, and letters have outlines so they are easy to see.
+- **A 3D model that fails has an "Ask to fix it" button.** It tells the AI what went wrong and asks for a new version. Rounded handles, like on a mug, no longer leave gaps.
+
 ## 0.18.0 (2027-01-02)
 
 - **"About me" in Settings.** Write a short note once, like "I'm diabetic, keep answers short", and the AI keeps it in mind in every chat. Only your own profile shows it; set a PIN if you don't want others opening your profile.

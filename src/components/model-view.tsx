@@ -7,6 +7,9 @@ import {
   BufferAttribute,
   BufferGeometry,
   DirectionalLight,
+  EdgesGeometry,
+  LineBasicMaterial,
+  LineSegments,
   Mesh,
   MeshStandardMaterial,
   PerspectiveCamera,
@@ -18,13 +21,14 @@ import {
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
 import type { ReplyFile } from "@/lib/files";
+import { Button } from "@/components/ui";
 import { useT } from "@/lib/i18n";
 import { isClosed, modelTriangles, type Triangles } from "@/lib/model3d";
 
 type Result = { triangles: Triangles; size: number[]; closed: boolean } | { error: string };
 
 /** A 3D model that turns with a drag or the arrow keys and zooms with a pinch or the wheel. */
-export default function ModelView({ file }: { file: ReplyFile }) {
+export default function ModelView({ file, onFix }: { file: ReplyFile; onFix: (problem: string) => void }) {
   const t = useT();
   const holder = useRef<HTMLDivElement>(null);
   const [result, setResult] = useState<Result | null>(null);
@@ -69,6 +73,11 @@ export default function ModelView({ file }: { file: ReplyFile }) {
       <div role="alert" className="p-5 text-sm">
         <p>{t(result.error === "WebGL" ? "file.no3d" : "file.modelFailed")}</p>
         {result.error !== "WebGL" && <p className="mt-2 break-words font-mono text-xs text-muted">{result.error}</p>}
+        {result.error !== "WebGL" && (
+          <Button variant="primary" className="mt-4" onClick={() => onFix(result.error)}>
+            {t("file.fix")}
+          </Button>
+        )}
       </div>
     );
   }
@@ -83,7 +92,14 @@ export default function ModelView({ file }: { file: ReplyFile }) {
       />
       <div className="px-4 py-3 text-sm text-muted">
         <p>{t("file.size", { size: result.size.map((n) => Number(n.toFixed(1))).join(" × ") })}</p>
-        {!result.closed && <p className="mt-1 text-danger">{t("file.gaps")}</p>}
+        {!result.closed && (
+          <div className="mt-1 flex items-center justify-between gap-3">
+            <p className="text-danger">{t("file.gaps")}</p>
+            <Button className="shrink-0" onClick={() => onFix("The mesh has open edges, so it is not watertight.")}>
+              {t("file.fix")}
+            </Button>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -100,7 +116,10 @@ function show(holder: HTMLElement, triangles: Triangles): () => void {
   geometry.computeVertexNormals();
   geometry.computeBoundingSphere();
   const { center, radius } = geometry.boundingSphere ?? new Sphere(new Vector3(), 1);
-  const material = new MeshStandardMaterial({ color: 0xff7a33, roughness: 0.65, flatShading: true });
+  const material = new MeshStandardMaterial({ color: 0xff7a33, roughness: 0.65, flatShading: true, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+  // Outlines: lettering and steps in one colour are hard to see by shading alone.
+  const edges = new EdgesGeometry(geometry, 30);
+  const ink = new LineBasicMaterial({ color: 0x5a1e00 });
 
   const camera = new PerspectiveCamera(40, 1, radius / 100, radius * 100);
   camera.up.set(0, 0, 1);
@@ -108,7 +127,7 @@ function show(holder: HTMLElement, triangles: Triangles): () => void {
   key.position.set(-1, 1.5, 1);
   camera.add(key);
   const scene = new Scene();
-  scene.add(new Mesh(geometry, material), new AmbientLight(0xffffff, 1.1), camera);
+  scene.add(new Mesh(geometry, material), new LineSegments(edges, ink), new AmbientLight(0xffffff, 1.1), camera);
 
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.target.copy(center);
@@ -155,6 +174,8 @@ function show(holder: HTMLElement, triangles: Triangles): () => void {
     controls.dispose();
     geometry.dispose();
     material.dispose();
+    edges.dispose();
+    ink.dispose();
     renderer.dispose();
     renderer.domElement.remove();
   };
