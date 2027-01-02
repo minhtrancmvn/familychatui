@@ -1,17 +1,14 @@
 import type { ProjectDef } from '@studio/types'
-import { masterFrames } from './master'
-import { flows } from './flows'
-import { live } from './prototypes'
-import { appFrames } from './screens/frames'
 import { concepts } from './concepts'
+import { flows } from './flows'
+import { masterFrames } from './master'
+import { live } from './prototypes'
+import { desktopFrames } from './screens/desktop.frames'
+import { phoneFrames } from './screens/phone.frames'
 
 /**
- * Familychatui Design. Files: the master (foundations, components) and one file per platform or role. Add a file here
- * for each Figma file / app / role; a large file can load lazily (`frames: [], load: () => import('./files/x')`).
- * `targets`: the platforms developers build a file in (e.g. ['react-native'] for the app, ['nextjs'] for an admin
- * site, ['email'] for email templates); its specs, inspector tabs and token files cover only those. A file without it inherits: a sub-file (with
- * `parent: 'Mobile App'`) from its main file in `parents` ({ 'Mobile App': { targets: ['react-native'] } }), a main
- * file from the project (studio.json "targets").
+ * Familychatui Design, drawn from the app in src/. Files: the master (foundations, components), the phone and the
+ * desktop screens. Both layouts are one component per screen, as in the app. What developers build it in: studio.json "targets".
  */
 const project: ProjectDef = {
   name: 'Familychatui Design',
@@ -21,7 +18,8 @@ const project: ProjectDef = {
   concepts,
   files: [
     { id: 'master', name: 'Familychatui Master', kind: 'master', platform: 'web', description: 'Design system: tokens and components.', frames: masterFrames },
-    { id: 'app', name: 'App', kind: 'platform', platform: 'mobile', description: 'Screens of the app (mobile frames are 390 wide).', frames: appFrames },
+    { id: 'phone', name: 'Phone', kind: 'platform', platform: 'mobile', description: 'Every screen and state at 390 wide. The family mostly uses phones, so start here.', frames: phoneFrames },
+    { id: 'desktop', name: 'Desktop', kind: 'platform', platform: 'web', description: 'The same screens at 1440, with the sidebar and files beside the chat.', frames: desktopFrames },
     // Concepts: real pages to confirm layout and style (each also opens at /concept/<id>); shown once there is one.
     ...(concepts.length
       ? [

@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // GitNexus index and its generated runner (local only).
     ".gitnexus/**",
+    // Design studio's cache (local only).
+    ".design-studio/**",
   ]),
 ]);
 

@@ -1,655 +1,1017 @@
 [
  {
-  "path": "color/primary/light",
+  "path": "color/bg",
   "type": "color",
-  "cssVar": "--familychatui-color-primary-light",
-  "value": "#E8EEFC",
-  "dart": "FamilychatuiColors.primaryLight",
-  "swift": "FamilychatuiColors.primaryLight",
-  "tailwind": "primary-light",
-  "js": "colors.primaryLight"
- },
- {
-  "path": "color/primary/lightActive",
-  "type": "color",
-  "cssVar": "--familychatui-color-primary-light-active",
-  "value": "#C3D3F7",
-  "dart": "FamilychatuiColors.primaryLightActive",
-  "swift": "FamilychatuiColors.primaryLightActive",
-  "tailwind": "primary-light-active",
-  "js": "colors.primaryLightActive"
- },
- {
-  "path": "color/primary/normal",
-  "type": "color",
-  "cssVar": "--familychatui-color-primary-normal",
-  "value": "#2F5BD3",
-  "dart": "FamilychatuiColors.primaryNormal",
-  "swift": "FamilychatuiColors.primaryNormal",
-  "tailwind": "primary-normal",
-  "js": "colors.primaryNormal"
- },
- {
-  "path": "color/primary/normalHover",
-  "type": "color",
-  "cssVar": "--familychatui-color-primary-normal-hover",
-  "value": "#2A52BE",
-  "dart": "FamilychatuiColors.primaryNormalHover",
-  "swift": "FamilychatuiColors.primaryNormalHover",
-  "tailwind": "primary-normal-hover",
-  "js": "colors.primaryNormalHover"
- },
- {
-  "path": "color/primary/dark",
-  "type": "color",
-  "cssVar": "--familychatui-color-primary-dark",
-  "value": "#233F94",
-  "dart": "FamilychatuiColors.primaryDark",
-  "swift": "FamilychatuiColors.primaryDark",
-  "tailwind": "primary-dark",
-  "js": "colors.primaryDark"
- },
- {
-  "path": "color/primary/darker",
-  "type": "color",
-  "cssVar": "--familychatui-color-primary-darker",
-  "value": "#142456",
-  "dart": "FamilychatuiColors.primaryDarker",
-  "swift": "FamilychatuiColors.primaryDarker",
-  "tailwind": "primary-darker",
-  "js": "colors.primaryDarker"
- },
- {
-  "path": "color/secondary/light",
-  "type": "color",
-  "cssVar": "--familychatui-color-secondary-light",
-  "value": "#E6F6F4",
-  "dart": "FamilychatuiColors.secondaryLight",
-  "swift": "FamilychatuiColors.secondaryLight",
-  "tailwind": "secondary-light",
-  "js": "colors.secondaryLight"
- },
- {
-  "path": "color/secondary/lightActive",
-  "type": "color",
-  "cssVar": "--familychatui-color-secondary-light-active",
-  "value": "#BFE8E3",
-  "dart": "FamilychatuiColors.secondaryLightActive",
-  "swift": "FamilychatuiColors.secondaryLightActive",
-  "tailwind": "secondary-light-active",
-  "js": "colors.secondaryLightActive"
- },
- {
-  "path": "color/secondary/normal",
-  "type": "color",
-  "cssVar": "--familychatui-color-secondary-normal",
-  "value": "#12A594",
-  "dart": "FamilychatuiColors.secondaryNormal",
-  "swift": "FamilychatuiColors.secondaryNormal",
-  "tailwind": "secondary-normal",
-  "js": "colors.secondaryNormal"
- },
- {
-  "path": "color/secondary/dark",
-  "type": "color",
-  "cssVar": "--familychatui-color-secondary-dark",
-  "value": "#0C7468",
-  "dart": "FamilychatuiColors.secondaryDark",
-  "swift": "FamilychatuiColors.secondaryDark",
-  "tailwind": "secondary-dark",
-  "js": "colors.secondaryDark"
- },
- {
-  "path": "color/text/placeholder",
-  "type": "color",
-  "cssVar": "--familychatui-color-text-placeholder",
-  "value": "#BABABA",
-  "dart": "FamilychatuiColors.textPlaceholder",
-  "swift": "FamilychatuiColors.textPlaceholder",
-  "tailwind": "text-placeholder",
-  "js": "colors.textPlaceholder"
- },
- {
-  "path": "color/text/disabled",
-  "type": "color",
-  "cssVar": "--familychatui-color-text-disabled",
-  "value": "#686868",
-  "dart": "FamilychatuiColors.textDisabled",
-  "swift": "FamilychatuiColors.textDisabled",
-  "tailwind": "text-disabled",
-  "js": "colors.textDisabled"
- },
- {
-  "path": "color/text/normal",
-  "type": "color",
-  "cssVar": "--familychatui-color-text-normal",
-  "value": "#202020",
-  "dart": "FamilychatuiColors.textNormal",
-  "swift": "FamilychatuiColors.textNormal",
-  "tailwind": "text-normal",
-  "js": "colors.textNormal"
- },
- {
-  "path": "color/grey/50",
-  "type": "color",
-  "cssVar": "--familychatui-color-grey-50",
-  "value": "#F4F6F8",
-  "dart": "FamilychatuiColors.grey50",
-  "swift": "FamilychatuiColors.grey50",
-  "tailwind": "grey-50",
-  "js": "colors.grey50"
- },
- {
-  "path": "color/grey/100",
-  "type": "color",
-  "cssVar": "--familychatui-color-grey-100",
-  "value": "#E1E5E9",
-  "dart": "FamilychatuiColors.grey100",
-  "swift": "FamilychatuiColors.grey100",
-  "tailwind": "grey-100",
-  "js": "colors.grey100"
- },
- {
-  "path": "color/grey/200",
-  "type": "color",
-  "cssVar": "--familychatui-color-grey-200",
-  "value": "#C8CFD6",
-  "dart": "FamilychatuiColors.grey200",
-  "swift": "FamilychatuiColors.grey200",
-  "tailwind": "grey-200",
-  "js": "colors.grey200"
- },
- {
-  "path": "color/grey/300",
-  "type": "color",
-  "cssVar": "--familychatui-color-grey-300",
-  "value": "#AAB3BC",
-  "dart": "FamilychatuiColors.grey300",
-  "swift": "FamilychatuiColors.grey300",
-  "tailwind": "grey-300",
-  "js": "colors.grey300"
- },
- {
-  "path": "color/grey/400",
-  "type": "color",
-  "cssVar": "--familychatui-color-grey-400",
-  "value": "#8C97A2",
-  "dart": "FamilychatuiColors.grey400",
-  "swift": "FamilychatuiColors.grey400",
-  "tailwind": "grey-400",
-  "js": "colors.grey400"
- },
- {
-  "path": "color/grey/500",
-  "type": "color",
-  "cssVar": "--familychatui-color-grey-500",
-  "value": "#6F7B87",
-  "dart": "FamilychatuiColors.grey500",
-  "swift": "FamilychatuiColors.grey500",
-  "tailwind": "grey-500",
-  "js": "colors.grey500"
- },
- {
-  "path": "color/grey/600",
-  "type": "color",
-  "cssVar": "--familychatui-color-grey-600",
-  "value": "#58646F",
-  "dart": "FamilychatuiColors.grey600",
-  "swift": "FamilychatuiColors.grey600",
-  "tailwind": "grey-600",
-  "js": "colors.grey600"
- },
- {
-  "path": "color/grey/700",
-  "type": "color",
-  "cssVar": "--familychatui-color-grey-700",
-  "value": "#434D57",
-  "dart": "FamilychatuiColors.grey700",
-  "swift": "FamilychatuiColors.grey700",
-  "tailwind": "grey-700",
-  "js": "colors.grey700"
- },
- {
-  "path": "color/grey/800",
-  "type": "color",
-  "cssVar": "--familychatui-color-grey-800",
-  "value": "#2F363D",
-  "dart": "FamilychatuiColors.grey800",
-  "swift": "FamilychatuiColors.grey800",
-  "tailwind": "grey-800",
-  "js": "colors.grey800"
- },
- {
-  "path": "color/grey/900",
-  "type": "color",
-  "cssVar": "--familychatui-color-grey-900",
-  "value": "#1B2025",
-  "dart": "FamilychatuiColors.grey900",
-  "swift": "FamilychatuiColors.grey900",
-  "tailwind": "grey-900",
-  "js": "colors.grey900"
- },
- {
-  "path": "color/background/50",
-  "type": "color",
-  "cssVar": "--familychatui-color-background-50",
-  "value": "#FEFEFE",
-  "dart": "FamilychatuiColors.background50",
-  "swift": "FamilychatuiColors.background50",
-  "tailwind": "background-50",
-  "js": "colors.background50"
- },
- {
-  "path": "color/background/100",
-  "type": "color",
-  "cssVar": "--familychatui-color-background-100",
-  "value": "#FBFBFB",
-  "dart": "FamilychatuiColors.background100",
-  "swift": "FamilychatuiColors.background100",
-  "tailwind": "background-100",
-  "js": "colors.background100"
- },
- {
-  "path": "color/background/200",
-  "type": "color",
-  "cssVar": "--familychatui-color-background-200",
-  "value": "#F9F9F9",
-  "dart": "FamilychatuiColors.background200",
-  "swift": "FamilychatuiColors.background200",
-  "tailwind": "background-200",
-  "js": "colors.background200"
- },
- {
-  "path": "color/background/300",
-  "type": "color",
-  "cssVar": "--familychatui-color-background-300",
-  "value": "#F6F6F6",
-  "dart": "FamilychatuiColors.background300",
-  "swift": "FamilychatuiColors.background300",
-  "tailwind": "background-300",
-  "js": "colors.background300"
- },
- {
-  "path": "color/background/white",
-  "type": "color",
-  "cssVar": "--familychatui-color-background-white",
+  "cssVar": "--familychatui-color-bg",
   "value": "#FFFFFF",
-  "dart": "FamilychatuiColors.backgroundWhite",
-  "swift": "FamilychatuiColors.backgroundWhite",
-  "tailwind": "background-white",
-  "js": "colors.backgroundWhite"
+  "dart": "FamilychatuiColors.bg",
+  "swift": "FamilychatuiColors.bg",
+  "tailwind": "bg",
+  "js": "colors.bg"
  },
  {
-  "path": "color/background/black",
+  "path": "color/sidebar",
   "type": "color",
-  "cssVar": "--familychatui-color-background-black",
+  "cssVar": "--familychatui-color-sidebar",
+  "value": "#F6F6F8",
+  "dart": "FamilychatuiColors.sidebar",
+  "swift": "FamilychatuiColors.sidebar",
+  "tailwind": "sidebar",
+  "js": "colors.sidebar"
+ },
+ {
+  "path": "color/surface",
+  "type": "color",
+  "cssVar": "--familychatui-color-surface",
+  "value": "#FFFFFF",
+  "dart": "FamilychatuiColors.surface",
+  "swift": "FamilychatuiColors.surface",
+  "tailwind": "surface",
+  "js": "colors.surface"
+ },
+ {
+  "path": "color/surface-2",
+  "type": "color",
+  "cssVar": "--familychatui-color-surface-2",
+  "value": "#F1F1F4",
+  "dart": "FamilychatuiColors.surface2",
+  "swift": "FamilychatuiColors.surface2",
+  "tailwind": "surface-2",
+  "js": "colors.surface2"
+ },
+ {
+  "path": "color/surface-3",
+  "type": "color",
+  "cssVar": "--familychatui-color-surface-3",
+  "value": "#E7E7EC",
+  "dart": "FamilychatuiColors.surface3",
+  "swift": "FamilychatuiColors.surface3",
+  "tailwind": "surface-3",
+  "js": "colors.surface3"
+ },
+ {
+  "path": "color/border",
+  "type": "color",
+  "cssVar": "--familychatui-color-border",
+  "value": "#E4E4EA",
+  "dart": "FamilychatuiColors.border",
+  "swift": "FamilychatuiColors.border",
+  "tailwind": "border",
+  "js": "colors.border"
+ },
+ {
+  "path": "color/text",
+  "type": "color",
+  "cssVar": "--familychatui-color-text",
+  "value": "#1A1A1F",
+  "dart": "FamilychatuiColors.text",
+  "swift": "FamilychatuiColors.text",
+  "tailwind": "text",
+  "js": "colors.text"
+ },
+ {
+  "path": "color/muted",
+  "type": "color",
+  "cssVar": "--familychatui-color-muted",
+  "value": "#6B6B78",
+  "dart": "FamilychatuiColors.muted",
+  "swift": "FamilychatuiColors.muted",
+  "tailwind": "muted",
+  "js": "colors.muted"
+ },
+ {
+  "path": "color/accent",
+  "type": "color",
+  "cssVar": "--familychatui-color-accent",
+  "value": "#FF5500",
+  "dart": "FamilychatuiColors.accent",
+  "swift": "FamilychatuiColors.accent",
+  "tailwind": "accent",
+  "js": "colors.accent"
+ },
+ {
+  "path": "color/accent-hover",
+  "type": "color",
+  "cssVar": "--familychatui-color-accent-hover",
+  "value": "#E84D00",
+  "dart": "FamilychatuiColors.accentHover",
+  "swift": "FamilychatuiColors.accentHover",
+  "tailwind": "accent-hover",
+  "js": "colors.accentHover"
+ },
+ {
+  "path": "color/accent-strong",
+  "type": "color",
+  "cssVar": "--familychatui-color-accent-strong",
+  "value": "#D04400",
+  "dart": "FamilychatuiColors.accentStrong",
+  "swift": "FamilychatuiColors.accentStrong",
+  "tailwind": "accent-strong",
+  "js": "colors.accentStrong"
+ },
+ {
+  "path": "color/accent-strong-hover",
+  "type": "color",
+  "cssVar": "--familychatui-color-accent-strong-hover",
+  "value": "#B83D00",
+  "dart": "FamilychatuiColors.accentStrongHover",
+  "swift": "FamilychatuiColors.accentStrongHover",
+  "tailwind": "accent-strong-hover",
+  "js": "colors.accentStrongHover"
+ },
+ {
+  "path": "color/accent-soft",
+  "type": "color",
+  "cssVar": "--familychatui-color-accent-soft",
+  "value": "#FFF1E8",
+  "dart": "FamilychatuiColors.accentSoft",
+  "swift": "FamilychatuiColors.accentSoft",
+  "tailwind": "accent-soft",
+  "js": "colors.accentSoft"
+ },
+ {
+  "path": "color/accent-text",
+  "type": "color",
+  "cssVar": "--familychatui-color-accent-text",
+  "value": "#B83D00",
+  "dart": "FamilychatuiColors.accentText",
+  "swift": "FamilychatuiColors.accentText",
+  "tailwind": "accent-text",
+  "js": "colors.accentText"
+ },
+ {
+  "path": "color/accent-fg",
+  "type": "color",
+  "cssVar": "--familychatui-color-accent-fg",
+  "value": "#FFFFFF",
+  "dart": "FamilychatuiColors.accentFg",
+  "swift": "FamilychatuiColors.accentFg",
+  "tailwind": "accent-fg",
+  "js": "colors.accentFg"
+ },
+ {
+  "path": "color/bubble-user",
+  "type": "color",
+  "cssVar": "--familychatui-color-bubble-user",
+  "value": "#D04400",
+  "dart": "FamilychatuiColors.bubbleUser",
+  "swift": "FamilychatuiColors.bubbleUser",
+  "tailwind": "bubble-user",
+  "js": "colors.bubbleUser"
+ },
+ {
+  "path": "color/bubble-user-fg",
+  "type": "color",
+  "cssVar": "--familychatui-color-bubble-user-fg",
+  "value": "#FFFFFF",
+  "dart": "FamilychatuiColors.bubbleUserFg",
+  "swift": "FamilychatuiColors.bubbleUserFg",
+  "tailwind": "bubble-user-fg",
+  "js": "colors.bubbleUserFg"
+ },
+ {
+  "path": "color/bubble-bot",
+  "type": "color",
+  "cssVar": "--familychatui-color-bubble-bot",
+  "value": "#F1F1F4",
+  "dart": "FamilychatuiColors.bubbleBot",
+  "swift": "FamilychatuiColors.bubbleBot",
+  "tailwind": "bubble-bot",
+  "js": "colors.bubbleBot"
+ },
+ {
+  "path": "color/danger",
+  "type": "color",
+  "cssVar": "--familychatui-color-danger",
+  "value": "#DC2626",
+  "dart": "FamilychatuiColors.danger",
+  "swift": "FamilychatuiColors.danger",
+  "tailwind": "danger",
+  "js": "colors.danger"
+ },
+ {
+  "path": "color/chart",
+  "type": "color",
+  "cssVar": "--familychatui-color-chart",
+  "value": "#FF5500",
+  "dart": "FamilychatuiColors.chart",
+  "swift": "FamilychatuiColors.chart",
+  "tailwind": "chart",
+  "js": "colors.chart"
+ },
+ {
+  "path": "color/overlay",
+  "type": "color",
+  "cssVar": "--familychatui-color-overlay",
+  "value": "#0F0F1473",
+  "dart": "FamilychatuiColors.overlay",
+  "swift": "FamilychatuiColors.overlay",
+  "tailwind": "overlay",
+  "js": "colors.overlay"
+ },
+ {
+  "path": "color/dark/bg",
+  "type": "color",
+  "cssVar": "--familychatui-color-dark-bg",
+  "value": "#131317",
+  "dart": "FamilychatuiColors.darkBg",
+  "swift": "FamilychatuiColors.darkBg",
+  "tailwind": "dark-bg",
+  "js": "colors.darkBg"
+ },
+ {
+  "path": "color/dark/sidebar",
+  "type": "color",
+  "cssVar": "--familychatui-color-dark-sidebar",
+  "value": "#18181D",
+  "dart": "FamilychatuiColors.darkSidebar",
+  "swift": "FamilychatuiColors.darkSidebar",
+  "tailwind": "dark-sidebar",
+  "js": "colors.darkSidebar"
+ },
+ {
+  "path": "color/dark/surface",
+  "type": "color",
+  "cssVar": "--familychatui-color-dark-surface",
+  "value": "#1D1D23",
+  "dart": "FamilychatuiColors.darkSurface",
+  "swift": "FamilychatuiColors.darkSurface",
+  "tailwind": "dark-surface",
+  "js": "colors.darkSurface"
+ },
+ {
+  "path": "color/dark/surface-2",
+  "type": "color",
+  "cssVar": "--familychatui-color-dark-surface-2",
+  "value": "#25252C",
+  "dart": "FamilychatuiColors.darkSurface2",
+  "swift": "FamilychatuiColors.darkSurface2",
+  "tailwind": "dark-surface-2",
+  "js": "colors.darkSurface2"
+ },
+ {
+  "path": "color/dark/surface-3",
+  "type": "color",
+  "cssVar": "--familychatui-color-dark-surface-3",
+  "value": "#30303A",
+  "dart": "FamilychatuiColors.darkSurface3",
+  "swift": "FamilychatuiColors.darkSurface3",
+  "tailwind": "dark-surface-3",
+  "js": "colors.darkSurface3"
+ },
+ {
+  "path": "color/dark/border",
+  "type": "color",
+  "cssVar": "--familychatui-color-dark-border",
+  "value": "#2E2E37",
+  "dart": "FamilychatuiColors.darkBorder",
+  "swift": "FamilychatuiColors.darkBorder",
+  "tailwind": "dark-border",
+  "js": "colors.darkBorder"
+ },
+ {
+  "path": "color/dark/text",
+  "type": "color",
+  "cssVar": "--familychatui-color-dark-text",
+  "value": "#ECECF1",
+  "dart": "FamilychatuiColors.darkText",
+  "swift": "FamilychatuiColors.darkText",
+  "tailwind": "dark-text",
+  "js": "colors.darkText"
+ },
+ {
+  "path": "color/dark/muted",
+  "type": "color",
+  "cssVar": "--familychatui-color-dark-muted",
+  "value": "#9B9BAB",
+  "dart": "FamilychatuiColors.darkMuted",
+  "swift": "FamilychatuiColors.darkMuted",
+  "tailwind": "dark-muted",
+  "js": "colors.darkMuted"
+ },
+ {
+  "path": "color/dark/accent",
+  "type": "color",
+  "cssVar": "--familychatui-color-dark-accent",
+  "value": "#FF5500",
+  "dart": "FamilychatuiColors.darkAccent",
+  "swift": "FamilychatuiColors.darkAccent",
+  "tailwind": "dark-accent",
+  "js": "colors.darkAccent"
+ },
+ {
+  "path": "color/dark/accent-hover",
+  "type": "color",
+  "cssVar": "--familychatui-color-dark-accent-hover",
+  "value": "#FF6A1F",
+  "dart": "FamilychatuiColors.darkAccentHover",
+  "swift": "FamilychatuiColors.darkAccentHover",
+  "tailwind": "dark-accent-hover",
+  "js": "colors.darkAccentHover"
+ },
+ {
+  "path": "color/dark/accent-strong",
+  "type": "color",
+  "cssVar": "--familychatui-color-dark-accent-strong",
+  "value": "#D04400",
+  "dart": "FamilychatuiColors.darkAccentStrong",
+  "swift": "FamilychatuiColors.darkAccentStrong",
+  "tailwind": "dark-accent-strong",
+  "js": "colors.darkAccentStrong"
+ },
+ {
+  "path": "color/dark/accent-strong-hover",
+  "type": "color",
+  "cssVar": "--familychatui-color-dark-accent-strong-hover",
+  "value": "#B83D00",
+  "dart": "FamilychatuiColors.darkAccentStrongHover",
+  "swift": "FamilychatuiColors.darkAccentStrongHover",
+  "tailwind": "dark-accent-strong-hover",
+  "js": "colors.darkAccentStrongHover"
+ },
+ {
+  "path": "color/dark/accent-soft",
+  "type": "color",
+  "cssVar": "--familychatui-color-dark-accent-soft",
+  "value": "#3A1C0C",
+  "dart": "FamilychatuiColors.darkAccentSoft",
+  "swift": "FamilychatuiColors.darkAccentSoft",
+  "tailwind": "dark-accent-soft",
+  "js": "colors.darkAccentSoft"
+ },
+ {
+  "path": "color/dark/accent-text",
+  "type": "color",
+  "cssVar": "--familychatui-color-dark-accent-text",
+  "value": "#FF9A66",
+  "dart": "FamilychatuiColors.darkAccentText",
+  "swift": "FamilychatuiColors.darkAccentText",
+  "tailwind": "dark-accent-text",
+  "js": "colors.darkAccentText"
+ },
+ {
+  "path": "color/dark/accent-fg",
+  "type": "color",
+  "cssVar": "--familychatui-color-dark-accent-fg",
+  "value": "#FFFFFF",
+  "dart": "FamilychatuiColors.darkAccentFg",
+  "swift": "FamilychatuiColors.darkAccentFg",
+  "tailwind": "dark-accent-fg",
+  "js": "colors.darkAccentFg"
+ },
+ {
+  "path": "color/dark/bubble-user",
+  "type": "color",
+  "cssVar": "--familychatui-color-dark-bubble-user",
+  "value": "#D04400",
+  "dart": "FamilychatuiColors.darkBubbleUser",
+  "swift": "FamilychatuiColors.darkBubbleUser",
+  "tailwind": "dark-bubble-user",
+  "js": "colors.darkBubbleUser"
+ },
+ {
+  "path": "color/dark/bubble-user-fg",
+  "type": "color",
+  "cssVar": "--familychatui-color-dark-bubble-user-fg",
+  "value": "#FFFFFF",
+  "dart": "FamilychatuiColors.darkBubbleUserFg",
+  "swift": "FamilychatuiColors.darkBubbleUserFg",
+  "tailwind": "dark-bubble-user-fg",
+  "js": "colors.darkBubbleUserFg"
+ },
+ {
+  "path": "color/dark/bubble-bot",
+  "type": "color",
+  "cssVar": "--familychatui-color-dark-bubble-bot",
+  "value": "#22222A",
+  "dart": "FamilychatuiColors.darkBubbleBot",
+  "swift": "FamilychatuiColors.darkBubbleBot",
+  "tailwind": "dark-bubble-bot",
+  "js": "colors.darkBubbleBot"
+ },
+ {
+  "path": "color/dark/danger",
+  "type": "color",
+  "cssVar": "--familychatui-color-dark-danger",
+  "value": "#F05252",
+  "dart": "FamilychatuiColors.darkDanger",
+  "swift": "FamilychatuiColors.darkDanger",
+  "tailwind": "dark-danger",
+  "js": "colors.darkDanger"
+ },
+ {
+  "path": "color/dark/chart",
+  "type": "color",
+  "cssVar": "--familychatui-color-dark-chart",
+  "value": "#F55200",
+  "dart": "FamilychatuiColors.darkChart",
+  "swift": "FamilychatuiColors.darkChart",
+  "tailwind": "dark-chart",
+  "js": "colors.darkChart"
+ },
+ {
+  "path": "color/dark/overlay",
+  "type": "color",
+  "cssVar": "--familychatui-color-dark-overlay",
+  "value": "#00000099",
+  "dart": "FamilychatuiColors.darkOverlay",
+  "swift": "FamilychatuiColors.darkOverlay",
+  "tailwind": "dark-overlay",
+  "js": "colors.darkOverlay"
+ },
+ {
+  "path": "color/code/bg",
+  "type": "color",
+  "cssVar": "--familychatui-color-code-bg",
+  "value": "#0D1117",
+  "dart": "FamilychatuiColors.codeBg",
+  "swift": "FamilychatuiColors.codeBg",
+  "tailwind": "code-bg",
+  "js": "colors.codeBg"
+ },
+ {
+  "path": "color/code/header",
+  "type": "color",
+  "cssVar": "--familychatui-color-code-header",
+  "value": "#161B22",
+  "dart": "FamilychatuiColors.codeHeader",
+  "swift": "FamilychatuiColors.codeHeader",
+  "tailwind": "code-header",
+  "js": "colors.codeHeader"
+ },
+ {
+  "path": "color/code/text",
+  "type": "color",
+  "cssVar": "--familychatui-color-code-text",
+  "value": "#C9D1D9",
+  "dart": "FamilychatuiColors.codeText",
+  "swift": "FamilychatuiColors.codeText",
+  "tailwind": "code-text",
+  "js": "colors.codeText"
+ },
+ {
+  "path": "color/code/muted",
+  "type": "color",
+  "cssVar": "--familychatui-color-code-muted",
+  "value": "#9F9FA9",
+  "dart": "FamilychatuiColors.codeMuted",
+  "swift": "FamilychatuiColors.codeMuted",
+  "tailwind": "code-muted",
+  "js": "colors.codeMuted"
+ },
+ {
+  "path": "color/code/keyword",
+  "type": "color",
+  "cssVar": "--familychatui-color-code-keyword",
+  "value": "#FF7B72",
+  "dart": "FamilychatuiColors.codeKeyword",
+  "swift": "FamilychatuiColors.codeKeyword",
+  "tailwind": "code-keyword",
+  "js": "colors.codeKeyword"
+ },
+ {
+  "path": "color/code/string",
+  "type": "color",
+  "cssVar": "--familychatui-color-code-string",
+  "value": "#A5D6FF",
+  "dart": "FamilychatuiColors.codeString",
+  "swift": "FamilychatuiColors.codeString",
+  "tailwind": "code-string",
+  "js": "colors.codeString"
+ },
+ {
+  "path": "color/code/name",
+  "type": "color",
+  "cssVar": "--familychatui-color-code-name",
+  "value": "#7EE787",
+  "dart": "FamilychatuiColors.codeName",
+  "swift": "FamilychatuiColors.codeName",
+  "tailwind": "code-name",
+  "js": "colors.codeName"
+ },
+ {
+  "path": "color/code/attribute",
+  "type": "color",
+  "cssVar": "--familychatui-color-code-attribute",
+  "value": "#79C0FF",
+  "dart": "FamilychatuiColors.codeAttribute",
+  "swift": "FamilychatuiColors.codeAttribute",
+  "tailwind": "code-attribute",
+  "js": "colors.codeAttribute"
+ },
+ {
+  "path": "color/code/comment",
+  "type": "color",
+  "cssVar": "--familychatui-color-code-comment",
+  "value": "#8B949E",
+  "dart": "FamilychatuiColors.codeComment",
+  "swift": "FamilychatuiColors.codeComment",
+  "tailwind": "code-comment",
+  "js": "colors.codeComment"
+ },
+ {
+  "path": "color/profile/orange",
+  "type": "color",
+  "cssVar": "--familychatui-color-profile-orange",
+  "value": "#F97316",
+  "dart": "FamilychatuiColors.profileOrange",
+  "swift": "FamilychatuiColors.profileOrange",
+  "tailwind": "profile-orange",
+  "js": "colors.profileOrange"
+ },
+ {
+  "path": "color/profile/pink",
+  "type": "color",
+  "cssVar": "--familychatui-color-profile-pink",
+  "value": "#EC4899",
+  "dart": "FamilychatuiColors.profilePink",
+  "swift": "FamilychatuiColors.profilePink",
+  "tailwind": "profile-pink",
+  "js": "colors.profilePink"
+ },
+ {
+  "path": "color/profile/sky",
+  "type": "color",
+  "cssVar": "--familychatui-color-profile-sky",
+  "value": "#0EA5E9",
+  "dart": "FamilychatuiColors.profileSky",
+  "swift": "FamilychatuiColors.profileSky",
+  "tailwind": "profile-sky",
+  "js": "colors.profileSky"
+ },
+ {
+  "path": "color/profile/green",
+  "type": "color",
+  "cssVar": "--familychatui-color-profile-green",
+  "value": "#22C55E",
+  "dart": "FamilychatuiColors.profileGreen",
+  "swift": "FamilychatuiColors.profileGreen",
+  "tailwind": "profile-green",
+  "js": "colors.profileGreen"
+ },
+ {
+  "path": "color/profile/violet",
+  "type": "color",
+  "cssVar": "--familychatui-color-profile-violet",
+  "value": "#8B5CF6",
+  "dart": "FamilychatuiColors.profileViolet",
+  "swift": "FamilychatuiColors.profileViolet",
+  "tailwind": "profile-violet",
+  "js": "colors.profileViolet"
+ },
+ {
+  "path": "color/profile/yellow",
+  "type": "color",
+  "cssVar": "--familychatui-color-profile-yellow",
+  "value": "#EAB308",
+  "dart": "FamilychatuiColors.profileYellow",
+  "swift": "FamilychatuiColors.profileYellow",
+  "tailwind": "profile-yellow",
+  "js": "colors.profileYellow"
+ },
+ {
+  "path": "color/profile/red",
+  "type": "color",
+  "cssVar": "--familychatui-color-profile-red",
+  "value": "#EF4444",
+  "dart": "FamilychatuiColors.profileRed",
+  "swift": "FamilychatuiColors.profileRed",
+  "tailwind": "profile-red",
+  "js": "colors.profileRed"
+ },
+ {
+  "path": "color/profile/teal",
+  "type": "color",
+  "cssVar": "--familychatui-color-profile-teal",
+  "value": "#14B8A6",
+  "dart": "FamilychatuiColors.profileTeal",
+  "swift": "FamilychatuiColors.profileTeal",
+  "tailwind": "profile-teal",
+  "js": "colors.profileTeal"
+ },
+ {
+  "path": "color/tile/logo",
+  "type": "color",
+  "cssVar": "--familychatui-color-tile-logo",
+  "value": "#FFFFFF",
+  "dart": "FamilychatuiColors.tileLogo",
+  "swift": "FamilychatuiColors.tileLogo",
+  "tailwind": "tile-logo",
+  "js": "colors.tileLogo"
+ },
+ {
+  "path": "color/tile/ring",
+  "type": "color",
+  "cssVar": "--familychatui-color-tile-ring",
+  "value": "#0000001A",
+  "dart": "FamilychatuiColors.tileRing",
+  "swift": "FamilychatuiColors.tileRing",
+  "tailwind": "tile-ring",
+  "js": "colors.tileRing"
+ },
+ {
+  "path": "color/tile/initials",
+  "type": "color",
+  "cssVar": "--familychatui-color-tile-initials",
+  "value": "#2563EB",
+  "dart": "FamilychatuiColors.tileInitials",
+  "swift": "FamilychatuiColors.tileInitials",
+  "tailwind": "tile-initials",
+  "js": "colors.tileInitials"
+ },
+ {
+  "path": "color/photo/bg",
+  "type": "color",
+  "cssVar": "--familychatui-color-photo-bg",
   "value": "#000000",
-  "dart": "FamilychatuiColors.backgroundBlack",
-  "swift": "FamilychatuiColors.backgroundBlack",
-  "tailwind": "background-black",
-  "js": "colors.backgroundBlack"
+  "dart": "FamilychatuiColors.photoBg",
+  "swift": "FamilychatuiColors.photoBg",
+  "tailwind": "photo-bg",
+  "js": "colors.photoBg"
  },
  {
-  "path": "color/aux/red/50",
+  "path": "color/photo/text",
   "type": "color",
-  "cssVar": "--familychatui-color-aux-red-50",
-  "value": "#FEE6E6",
-  "dart": "FamilychatuiColors.auxRed50",
-  "swift": "FamilychatuiColors.auxRed50",
-  "tailwind": "aux-red-50",
-  "js": "colors.auxRed50"
+  "cssVar": "--familychatui-color-photo-text",
+  "value": "#FFFFFF",
+  "dart": "FamilychatuiColors.photoText",
+  "swift": "FamilychatuiColors.photoText",
+  "tailwind": "photo-text",
+  "js": "colors.photoText"
  },
  {
-  "path": "color/aux/red/500",
+  "path": "color/photo/button",
   "type": "color",
-  "cssVar": "--familychatui-color-aux-red-500",
-  "value": "#F20202",
-  "dart": "FamilychatuiColors.auxRed500",
-  "swift": "FamilychatuiColors.auxRed500",
-  "tailwind": "aux-red-500",
-  "js": "colors.auxRed500"
+  "cssVar": "--familychatui-color-photo-button",
+  "value": "#FFFFFF1A",
+  "dart": "FamilychatuiColors.photoButton",
+  "swift": "FamilychatuiColors.photoButton",
+  "tailwind": "photo-button",
+  "js": "colors.photoButton"
  },
  {
-  "path": "color/aux/red/600",
+  "path": "color/photo/scrim",
   "type": "color",
-  "cssVar": "--familychatui-color-aux-red-600",
-  "value": "#DC0202",
-  "dart": "FamilychatuiColors.auxRed600",
-  "swift": "FamilychatuiColors.auxRed600",
-  "tailwind": "aux-red-600",
-  "js": "colors.auxRed600"
+  "cssVar": "--familychatui-color-photo-scrim",
+  "value": "#00000073",
+  "dart": "FamilychatuiColors.photoScrim",
+  "swift": "FamilychatuiColors.photoScrim",
+  "tailwind": "photo-scrim",
+  "js": "colors.photoScrim"
  },
  {
-  "path": "color/aux/green/50",
+  "path": "color/model3d/light",
   "type": "color",
-  "cssVar": "--familychatui-color-aux-green-50",
-  "value": "#E6FAEE",
-  "dart": "FamilychatuiColors.auxGreen50",
-  "swift": "FamilychatuiColors.auxGreen50",
-  "tailwind": "aux-green-50",
-  "js": "colors.auxGreen50"
+  "cssVar": "--familychatui-color-model3d-light",
+  "value": "#FF9A66",
+  "dart": "FamilychatuiColors.model3dLight",
+  "swift": "FamilychatuiColors.model3dLight",
+  "tailwind": "model3d-light",
+  "js": "colors.model3dLight"
  },
  {
-  "path": "color/aux/green/500",
+  "path": "color/model3d/normal",
   "type": "color",
-  "cssVar": "--familychatui-color-aux-green-500",
-  "value": "#00C853",
-  "dart": "FamilychatuiColors.auxGreen500",
-  "swift": "FamilychatuiColors.auxGreen500",
-  "tailwind": "aux-green-500",
-  "js": "colors.auxGreen500"
+  "cssVar": "--familychatui-color-model3d-normal",
+  "value": "#FF7A33",
+  "dart": "FamilychatuiColors.model3dNormal",
+  "swift": "FamilychatuiColors.model3dNormal",
+  "tailwind": "model3d-normal",
+  "js": "colors.model3dNormal"
  },
  {
-  "path": "color/aux/green/600",
+  "path": "color/model3d/dark",
   "type": "color",
-  "cssVar": "--familychatui-color-aux-green-600",
-  "value": "#00B64C",
-  "dart": "FamilychatuiColors.auxGreen600",
-  "swift": "FamilychatuiColors.auxGreen600",
-  "tailwind": "aux-green-600",
-  "js": "colors.auxGreen600"
+  "cssVar": "--familychatui-color-model3d-dark",
+  "value": "#D96020",
+  "dart": "FamilychatuiColors.model3dDark",
+  "swift": "FamilychatuiColors.model3dDark",
+  "tailwind": "model3d-dark",
+  "js": "colors.model3dDark"
  },
  {
-  "path": "color/aux/yellow/50",
+  "path": "color/model3d/ink",
   "type": "color",
-  "cssVar": "--familychatui-color-aux-yellow-50",
-  "value": "#FFFCE8",
-  "dart": "FamilychatuiColors.auxYellow50",
-  "swift": "FamilychatuiColors.auxYellow50",
-  "tailwind": "aux-yellow-50",
-  "js": "colors.auxYellow50"
- },
- {
-  "path": "color/aux/yellow/500",
-  "type": "color",
-  "cssVar": "--familychatui-color-aux-yellow-500",
-  "value": "#FFD500",
-  "dart": "FamilychatuiColors.auxYellow500",
-  "swift": "FamilychatuiColors.auxYellow500",
-  "tailwind": "aux-yellow-500",
-  "js": "colors.auxYellow500"
- },
- {
-  "path": "color/aux/yellow/600",
-  "type": "color",
-  "cssVar": "--familychatui-color-aux-yellow-600",
-  "value": "#E8CC18",
-  "dart": "FamilychatuiColors.auxYellow600",
-  "swift": "FamilychatuiColors.auxYellow600",
-  "tailwind": "aux-yellow-600",
-  "js": "colors.auxYellow600"
- },
- {
-  "path": "color/aux/blue/50",
-  "type": "color",
-  "cssVar": "--familychatui-color-aux-blue-50",
-  "value": "#E6F4FB",
-  "dart": "FamilychatuiColors.auxBlue50",
-  "swift": "FamilychatuiColors.auxBlue50",
-  "tailwind": "aux-blue-50",
-  "js": "colors.auxBlue50"
- },
- {
-  "path": "color/aux/blue/500",
-  "type": "color",
-  "cssVar": "--familychatui-color-aux-blue-500",
-  "value": "#0091D5",
-  "dart": "FamilychatuiColors.auxBlue500",
-  "swift": "FamilychatuiColors.auxBlue500",
-  "tailwind": "aux-blue-500",
-  "js": "colors.auxBlue500"
- },
- {
-  "path": "color/aux/blue/600",
-  "type": "color",
-  "cssVar": "--familychatui-color-aux-blue-600",
-  "value": "#0084C2",
-  "dart": "FamilychatuiColors.auxBlue600",
-  "swift": "FamilychatuiColors.auxBlue600",
-  "tailwind": "aux-blue-600",
-  "js": "colors.auxBlue600"
+  "cssVar": "--familychatui-color-model3d-ink",
+  "value": "#5A1E00",
+  "dart": "FamilychatuiColors.model3dInk",
+  "swift": "FamilychatuiColors.model3dInk",
+  "tailwind": "model3d-ink",
+  "js": "colors.model3dInk"
  },
  {
   "path": "typography/fontFamily/body",
   "type": "fontFamily",
   "cssVar": "--familychatui-font-family-font-family-body",
-  "value": "Roboto",
+  "value": "Be Vietnam Pro",
   "dart": "FamilychatuiFonts.fontFamilyBody",
   "swift": "FamilychatuiFonts.fontFamilyBody",
   "js": "fonts.fontFamilyBody"
  },
  {
-  "path": "typography/fontFamily/display",
+  "path": "typography/fontFamily/mono",
   "type": "fontFamily",
-  "cssVar": "--familychatui-font-family-font-family-display",
-  "value": "Roboto",
-  "dart": "FamilychatuiFonts.fontFamilyDisplay",
-  "swift": "FamilychatuiFonts.fontFamilyDisplay",
-  "js": "fonts.fontFamilyDisplay"
+  "cssVar": "--familychatui-font-family-font-family-mono",
+  "value": "Geist Mono",
+  "dart": "FamilychatuiFonts.fontFamilyMono",
+  "swift": "FamilychatuiFonts.fontFamilyMono",
+  "js": "fonts.fontFamilyMono"
  },
  {
-  "path": "typography/desktop/heading/h1",
+  "path": "typography/title/xl",
   "type": "typography",
-  "js": "typography.desktopHeadingH1",
-  "cssVar": "--familychatui-typography-desktop-heading-h1",
+  "js": "typography.titleXl",
+  "cssVar": "--familychatui-typography-title-xl",
   "value": {
-   "fontFamily": "Roboto",
-   "fontWeight": 700,
+   "fontFamily": "Be Vietnam Pro",
+   "fontWeight": 600,
    "fontStyle": "normal",
-   "fontSize": "34px",
+   "fontSize": "36px",
    "lineHeight": "40px",
-   "letterSpacing": "0%",
+   "letterSpacing": "-2.5%",
    "textDecoration": "none"
   },
-  "dart": "FamilychatuiText.desktopHeadingH1",
-  "swift": "FamilychatuiText.desktopHeadingH1",
-  "tailwind": "typo-desktop-heading-h1"
+  "dart": "FamilychatuiText.titleXl",
+  "swift": "FamilychatuiText.titleXl",
+  "tailwind": "typo-title-xl"
  },
  {
-  "path": "typography/desktop/heading/h2",
+  "path": "typography/title/lg",
   "type": "typography",
-  "js": "typography.desktopHeadingH2",
-  "cssVar": "--familychatui-typography-desktop-heading-h2",
+  "js": "typography.titleLg",
+  "cssVar": "--familychatui-typography-title-lg",
   "value": {
-   "fontFamily": "Roboto",
-   "fontWeight": 700,
+   "fontFamily": "Be Vietnam Pro",
+   "fontWeight": 600,
    "fontStyle": "normal",
-   "fontSize": "28px",
-   "lineHeight": "34px",
-   "letterSpacing": "0%",
+   "fontSize": "30px",
+   "lineHeight": "36px",
+   "letterSpacing": "-2.5%",
    "textDecoration": "none"
   },
-  "dart": "FamilychatuiText.desktopHeadingH2",
-  "swift": "FamilychatuiText.desktopHeadingH2",
-  "tailwind": "typo-desktop-heading-h2"
+  "dart": "FamilychatuiText.titleLg",
+  "swift": "FamilychatuiText.titleLg",
+  "tailwind": "typo-title-lg"
  },
  {
-  "path": "typography/desktop/heading/h3",
+  "path": "typography/title/md",
   "type": "typography",
-  "js": "typography.desktopHeadingH3",
-  "cssVar": "--familychatui-typography-desktop-heading-h3",
+  "js": "typography.titleMd",
+  "cssVar": "--familychatui-typography-title-md",
   "value": {
-   "fontFamily": "Roboto",
-   "fontWeight": 700,
-   "fontStyle": "normal",
-   "fontSize": "22px",
-   "lineHeight": "26px",
-   "letterSpacing": "0%",
-   "textDecoration": "none"
-  },
-  "dart": "FamilychatuiText.desktopHeadingH3",
-  "swift": "FamilychatuiText.desktopHeadingH3",
-  "tailwind": "typo-desktop-heading-h3"
- },
- {
-  "path": "typography/desktop/body/normal/regular",
-  "type": "typography",
-  "js": "typography.desktopBodyNormalRegular",
-  "cssVar": "--familychatui-typography-desktop-body-normal-regular",
-  "value": {
-   "fontFamily": "Roboto",
-   "fontWeight": 400,
-   "fontStyle": "normal",
-   "fontSize": "16px",
-   "lineHeight": "24px",
-   "letterSpacing": "0%",
-   "textDecoration": "none"
-  },
-  "dart": "FamilychatuiText.desktopBodyNormalRegular",
-  "swift": "FamilychatuiText.desktopBodyNormalRegular",
-  "tailwind": "typo-desktop-body-normal-regular"
- },
- {
-  "path": "typography/desktop/body/normal/medium",
-  "type": "typography",
-  "js": "typography.desktopBodyNormalMedium",
-  "cssVar": "--familychatui-typography-desktop-body-normal-medium",
-  "value": {
-   "fontFamily": "Roboto",
-   "fontWeight": 500,
-   "fontStyle": "normal",
-   "fontSize": "16px",
-   "lineHeight": "24px",
-   "letterSpacing": "0%",
-   "textDecoration": "none"
-  },
-  "dart": "FamilychatuiText.desktopBodyNormalMedium",
-  "swift": "FamilychatuiText.desktopBodyNormalMedium",
-  "tailwind": "typo-desktop-body-normal-medium"
- },
- {
-  "path": "typography/desktop/body/small/regular",
-  "type": "typography",
-  "js": "typography.desktopBodySmallRegular",
-  "cssVar": "--familychatui-typography-desktop-body-small-regular",
-  "value": {
-   "fontFamily": "Roboto",
-   "fontWeight": 400,
-   "fontStyle": "normal",
-   "fontSize": "14px",
-   "lineHeight": "20px",
-   "letterSpacing": "0%",
-   "textDecoration": "none"
-  },
-  "dart": "FamilychatuiText.desktopBodySmallRegular",
-  "swift": "FamilychatuiText.desktopBodySmallRegular",
-  "tailwind": "typo-desktop-body-small-regular"
- },
- {
-  "path": "typography/desktop/body/small/medium",
-  "type": "typography",
-  "js": "typography.desktopBodySmallMedium",
-  "cssVar": "--familychatui-typography-desktop-body-small-medium",
-  "value": {
-   "fontFamily": "Roboto",
-   "fontWeight": 500,
-   "fontStyle": "normal",
-   "fontSize": "14px",
-   "lineHeight": "20px",
-   "letterSpacing": "0%",
-   "textDecoration": "none"
-  },
-  "dart": "FamilychatuiText.desktopBodySmallMedium",
-  "swift": "FamilychatuiText.desktopBodySmallMedium",
-  "tailwind": "typo-desktop-body-small-medium"
- },
- {
-  "path": "typography/mobile/heading/h1",
-  "type": "typography",
-  "js": "typography.mobileHeadingH1",
-  "cssVar": "--familychatui-typography-mobile-heading-h1",
-  "value": {
-   "fontFamily": "Roboto",
-   "fontWeight": 700,
-   "fontStyle": "normal",
-   "fontSize": "28px",
-   "lineHeight": "34px",
-   "letterSpacing": "0%",
-   "textDecoration": "none"
-  },
-  "dart": "FamilychatuiText.mobileHeadingH1",
-  "swift": "FamilychatuiText.mobileHeadingH1",
-  "tailwind": "typo-mobile-heading-h1"
- },
- {
-  "path": "typography/mobile/heading/h2",
-  "type": "typography",
-  "js": "typography.mobileHeadingH2",
-  "cssVar": "--familychatui-typography-mobile-heading-h2",
-  "value": {
-   "fontFamily": "Roboto",
-   "fontWeight": 700,
+   "fontFamily": "Be Vietnam Pro",
+   "fontWeight": 600,
    "fontStyle": "normal",
    "fontSize": "24px",
+   "lineHeight": "32px",
+   "letterSpacing": "-2.5%",
+   "textDecoration": "none"
+  },
+  "dart": "FamilychatuiText.titleMd",
+  "swift": "FamilychatuiText.titleMd",
+  "tailwind": "typo-title-md"
+ },
+ {
+  "path": "typography/number",
+  "type": "typography",
+  "js": "typography.number",
+  "cssVar": "--familychatui-typography-number",
+  "value": {
+   "fontFamily": "Be Vietnam Pro",
+   "fontWeight": 600,
+   "fontStyle": "normal",
+   "fontSize": "24px",
+   "lineHeight": "32px",
+   "letterSpacing": "0%",
+   "textDecoration": "none"
+  },
+  "dart": "FamilychatuiText.number",
+  "swift": "FamilychatuiText.number",
+  "tailwind": "typo-number"
+ },
+ {
+  "path": "typography/key",
+  "type": "typography",
+  "js": "typography.key",
+  "cssVar": "--familychatui-typography-key",
+  "value": {
+   "fontFamily": "Be Vietnam Pro",
+   "fontWeight": 500,
+   "fontStyle": "normal",
+   "fontSize": "20px",
    "lineHeight": "28px",
    "letterSpacing": "0%",
    "textDecoration": "none"
   },
-  "dart": "FamilychatuiText.mobileHeadingH2",
-  "swift": "FamilychatuiText.mobileHeadingH2",
-  "tailwind": "typo-mobile-heading-h2"
+  "dart": "FamilychatuiText.key",
+  "swift": "FamilychatuiText.key",
+  "tailwind": "typo-key"
  },
  {
-  "path": "typography/mobile/heading/h3",
+  "path": "typography/heading/dialog",
   "type": "typography",
-  "js": "typography.mobileHeadingH3",
-  "cssVar": "--familychatui-typography-mobile-heading-h3",
+  "js": "typography.headingDialog",
+  "cssVar": "--familychatui-typography-heading-dialog",
   "value": {
-   "fontFamily": "Roboto",
+   "fontFamily": "Be Vietnam Pro",
+   "fontWeight": 600,
+   "fontStyle": "normal",
+   "fontSize": "18px",
+   "lineHeight": "28px",
+   "letterSpacing": "0%",
+   "textDecoration": "none"
+  },
+  "dart": "FamilychatuiText.headingDialog",
+  "swift": "FamilychatuiText.headingDialog",
+  "tailwind": "typo-heading-dialog"
+ },
+ {
+  "path": "typography/heading/section",
+  "type": "typography",
+  "js": "typography.headingSection",
+  "cssVar": "--familychatui-typography-heading-section",
+  "value": {
+   "fontFamily": "Be Vietnam Pro",
+   "fontWeight": 600,
+   "fontStyle": "normal",
+   "fontSize": "16px",
+   "lineHeight": "24px",
+   "letterSpacing": "0%",
+   "textDecoration": "none"
+  },
+  "dart": "FamilychatuiText.headingSection",
+  "swift": "FamilychatuiText.headingSection",
+  "tailwind": "typo-heading-section"
+ },
+ {
+  "path": "typography/heading/brand",
+  "type": "typography",
+  "js": "typography.headingBrand",
+  "cssVar": "--familychatui-typography-heading-brand",
+  "value": {
+   "fontFamily": "Be Vietnam Pro",
+   "fontWeight": 600,
+   "fontStyle": "normal",
+   "fontSize": "16px",
+   "lineHeight": "24px",
+   "letterSpacing": "-2.5%",
+   "textDecoration": "none"
+  },
+  "dart": "FamilychatuiText.headingBrand",
+  "swift": "FamilychatuiText.headingBrand",
+  "tailwind": "typo-heading-brand"
+ },
+ {
+  "path": "typography/lead/regular",
+  "type": "typography",
+  "js": "typography.leadRegular",
+  "cssVar": "--familychatui-typography-lead-regular",
+  "value": {
+   "fontFamily": "Be Vietnam Pro",
+   "fontWeight": 400,
+   "fontStyle": "normal",
+   "fontSize": "16px",
+   "lineHeight": "24px",
+   "letterSpacing": "0%",
+   "textDecoration": "none"
+  },
+  "dart": "FamilychatuiText.leadRegular",
+  "swift": "FamilychatuiText.leadRegular",
+  "tailwind": "typo-lead-regular"
+ },
+ {
+  "path": "typography/lead/medium",
+  "type": "typography",
+  "js": "typography.leadMedium",
+  "cssVar": "--familychatui-typography-lead-medium",
+  "value": {
+   "fontFamily": "Be Vietnam Pro",
+   "fontWeight": 500,
+   "fontStyle": "normal",
+   "fontSize": "16px",
+   "lineHeight": "24px",
+   "letterSpacing": "0%",
+   "textDecoration": "none"
+  },
+  "dart": "FamilychatuiText.leadMedium",
+  "swift": "FamilychatuiText.leadMedium",
+  "tailwind": "typo-lead-medium"
+ },
+ {
+  "path": "typography/message/regular",
+  "type": "typography",
+  "js": "typography.messageRegular",
+  "cssVar": "--familychatui-typography-message-regular",
+  "value": {
+   "fontFamily": "Be Vietnam Pro",
+   "fontWeight": 400,
+   "fontStyle": "normal",
+   "fontSize": "15px",
+   "lineHeight": "24px",
+   "letterSpacing": "0%",
+   "textDecoration": "none"
+  },
+  "dart": "FamilychatuiText.messageRegular",
+  "swift": "FamilychatuiText.messageRegular",
+  "tailwind": "typo-message-regular"
+ },
+ {
+  "path": "typography/message/strong",
+  "type": "typography",
+  "js": "typography.messageStrong",
+  "cssVar": "--familychatui-typography-message-strong",
+  "value": {
+   "fontFamily": "Be Vietnam Pro",
    "fontWeight": 700,
    "fontStyle": "normal",
-   "fontSize": "22px",
-   "lineHeight": "26px",
+   "fontSize": "15px",
+   "lineHeight": "24px",
    "letterSpacing": "0%",
    "textDecoration": "none"
   },
-  "dart": "FamilychatuiText.mobileHeadingH3",
-  "swift": "FamilychatuiText.mobileHeadingH3",
-  "tailwind": "typo-mobile-heading-h3"
+  "dart": "FamilychatuiText.messageStrong",
+  "swift": "FamilychatuiText.messageStrong",
+  "tailwind": "typo-message-strong"
  },
  {
-  "path": "typography/mobile/body/normal/regular",
+  "path": "typography/message/heading",
   "type": "typography",
-  "js": "typography.mobileBodyNormalRegular",
-  "cssVar": "--familychatui-typography-mobile-body-normal-regular",
+  "js": "typography.messageHeading",
+  "cssVar": "--familychatui-typography-message-heading",
   "value": {
-   "fontFamily": "Roboto",
+   "fontFamily": "Be Vietnam Pro",
+   "fontWeight": 600,
+   "fontStyle": "normal",
+   "fontSize": "18px",
+   "lineHeight": "23px",
+   "letterSpacing": "0%",
+   "textDecoration": "none"
+  },
+  "dart": "FamilychatuiText.messageHeading",
+  "swift": "FamilychatuiText.messageHeading",
+  "tailwind": "typo-message-heading"
+ },
+ {
+  "path": "typography/label/regular",
+  "type": "typography",
+  "js": "typography.labelRegular",
+  "cssVar": "--familychatui-typography-label-regular",
+  "value": {
+   "fontFamily": "Be Vietnam Pro",
    "fontWeight": 400,
    "fontStyle": "normal",
    "fontSize": "14px",
-   "lineHeight": "18px",
+   "lineHeight": "20px",
    "letterSpacing": "0%",
    "textDecoration": "none"
   },
-  "dart": "FamilychatuiText.mobileBodyNormalRegular",
-  "swift": "FamilychatuiText.mobileBodyNormalRegular",
-  "tailwind": "typo-mobile-body-normal-regular"
+  "dart": "FamilychatuiText.labelRegular",
+  "swift": "FamilychatuiText.labelRegular",
+  "tailwind": "typo-label-regular"
  },
  {
-  "path": "typography/mobile/body/normal/medium",
+  "path": "typography/label/medium",
   "type": "typography",
-  "js": "typography.mobileBodyNormalMedium",
-  "cssVar": "--familychatui-typography-mobile-body-normal-medium",
+  "js": "typography.labelMedium",
+  "cssVar": "--familychatui-typography-label-medium",
   "value": {
-   "fontFamily": "Roboto",
+   "fontFamily": "Be Vietnam Pro",
    "fontWeight": 500,
    "fontStyle": "normal",
    "fontSize": "14px",
-   "lineHeight": "18px",
+   "lineHeight": "20px",
    "letterSpacing": "0%",
    "textDecoration": "none"
   },
-  "dart": "FamilychatuiText.mobileBodyNormalMedium",
-  "swift": "FamilychatuiText.mobileBodyNormalMedium",
-  "tailwind": "typo-mobile-body-normal-medium"
+  "dart": "FamilychatuiText.labelMedium",
+  "swift": "FamilychatuiText.labelMedium",
+  "tailwind": "typo-label-medium"
  },
  {
-  "path": "typography/mobile/body/small/regular",
+  "path": "typography/label/semibold",
   "type": "typography",
-  "js": "typography.mobileBodySmallRegular",
-  "cssVar": "--familychatui-typography-mobile-body-small-regular",
+  "js": "typography.labelSemibold",
+  "cssVar": "--familychatui-typography-label-semibold",
   "value": {
-   "fontFamily": "Roboto",
+   "fontFamily": "Be Vietnam Pro",
+   "fontWeight": 600,
+   "fontStyle": "normal",
+   "fontSize": "14px",
+   "lineHeight": "20px",
+   "letterSpacing": "0%",
+   "textDecoration": "none"
+  },
+  "dart": "FamilychatuiText.labelSemibold",
+  "swift": "FamilychatuiText.labelSemibold",
+  "tailwind": "typo-label-semibold"
+ },
+ {
+  "path": "typography/caption/regular",
+  "type": "typography",
+  "js": "typography.captionRegular",
+  "cssVar": "--familychatui-typography-caption-regular",
+  "value": {
+   "fontFamily": "Be Vietnam Pro",
    "fontWeight": 400,
    "fontStyle": "normal",
    "fontSize": "12px",
@@ -657,17 +1019,17 @@
    "letterSpacing": "0%",
    "textDecoration": "none"
   },
-  "dart": "FamilychatuiText.mobileBodySmallRegular",
-  "swift": "FamilychatuiText.mobileBodySmallRegular",
-  "tailwind": "typo-mobile-body-small-regular"
+  "dart": "FamilychatuiText.captionRegular",
+  "swift": "FamilychatuiText.captionRegular",
+  "tailwind": "typo-caption-regular"
  },
  {
-  "path": "typography/mobile/body/small/medium",
+  "path": "typography/caption/medium",
   "type": "typography",
-  "js": "typography.mobileBodySmallMedium",
-  "cssVar": "--familychatui-typography-mobile-body-small-medium",
+  "js": "typography.captionMedium",
+  "cssVar": "--familychatui-typography-caption-medium",
   "value": {
-   "fontFamily": "Roboto",
+   "fontFamily": "Be Vietnam Pro",
    "fontWeight": 500,
    "fontStyle": "normal",
    "fontSize": "12px",
@@ -675,9 +1037,99 @@
    "letterSpacing": "0%",
    "textDecoration": "none"
   },
-  "dart": "FamilychatuiText.mobileBodySmallMedium",
-  "swift": "FamilychatuiText.mobileBodySmallMedium",
-  "tailwind": "typo-mobile-body-small-medium"
+  "dart": "FamilychatuiText.captionMedium",
+  "swift": "FamilychatuiText.captionMedium",
+  "tailwind": "typo-caption-medium"
+ },
+ {
+  "path": "typography/caption/semibold",
+  "type": "typography",
+  "js": "typography.captionSemibold",
+  "cssVar": "--familychatui-typography-caption-semibold",
+  "value": {
+   "fontFamily": "Be Vietnam Pro",
+   "fontWeight": 600,
+   "fontStyle": "normal",
+   "fontSize": "12px",
+   "lineHeight": "16px",
+   "letterSpacing": "0%",
+   "textDecoration": "none"
+  },
+  "dart": "FamilychatuiText.captionSemibold",
+  "swift": "FamilychatuiText.captionSemibold",
+  "tailwind": "typo-caption-semibold"
+ },
+ {
+  "path": "typography/code/block",
+  "type": "typography",
+  "js": "typography.codeBlock",
+  "cssVar": "--familychatui-typography-code-block",
+  "value": {
+   "fontFamily": "Geist Mono",
+   "fontWeight": 400,
+   "fontStyle": "normal",
+   "fontSize": "13px",
+   "lineHeight": "21px",
+   "letterSpacing": "0%",
+   "textDecoration": "none"
+  },
+  "dart": "FamilychatuiText.codeBlock",
+  "swift": "FamilychatuiText.codeBlock",
+  "tailwind": "typo-code-block"
+ },
+ {
+  "path": "typography/code/inline",
+  "type": "typography",
+  "js": "typography.codeInline",
+  "cssVar": "--familychatui-typography-code-inline",
+  "value": {
+   "fontFamily": "Geist Mono",
+   "fontWeight": 400,
+   "fontStyle": "normal",
+   "fontSize": "13px",
+   "lineHeight": "24px",
+   "letterSpacing": "0%",
+   "textDecoration": "none"
+  },
+  "dart": "FamilychatuiText.codeInline",
+  "swift": "FamilychatuiText.codeInline",
+  "tailwind": "typo-code-inline"
+ },
+ {
+  "path": "typography/code/id",
+  "type": "typography",
+  "js": "typography.codeId",
+  "cssVar": "--familychatui-typography-code-id",
+  "value": {
+   "fontFamily": "Geist Mono",
+   "fontWeight": 400,
+   "fontStyle": "normal",
+   "fontSize": "12px",
+   "lineHeight": "16px",
+   "letterSpacing": "0%",
+   "textDecoration": "none"
+  },
+  "dart": "FamilychatuiText.codeId",
+  "swift": "FamilychatuiText.codeId",
+  "tailwind": "typo-code-id"
+ },
+ {
+  "path": "typography/code/pin",
+  "type": "typography",
+  "js": "typography.codePin",
+  "cssVar": "--familychatui-typography-code-pin",
+  "value": {
+   "fontFamily": "Geist Mono",
+   "fontWeight": 400,
+   "fontStyle": "normal",
+   "fontSize": "18px",
+   "lineHeight": "28px",
+   "letterSpacing": "50%",
+   "textDecoration": "none"
+  },
+  "dart": "FamilychatuiText.codePin",
+  "swift": "FamilychatuiText.codePin",
+  "tailwind": "typo-code-pin"
  },
  {
   "path": "spacing/unit/1x",
@@ -734,28 +1186,119 @@
   "js": "spacing.unit6x"
  },
  {
-  "path": "spacing/unit/7x",
-  "type": "dimension",
-  "cssVar": "--familychatui-spacing-unit-7x",
-  "value": "32px",
-  "dart": "FamilychatuiSpacing.unit7x",
-  "swift": "FamilychatuiSpacing.unit7x",
-  "js": "spacing.unit7x"
- },
- {
   "path": "spacing/unit/8x",
   "type": "dimension",
   "cssVar": "--familychatui-spacing-unit-8x",
-  "value": "40px",
+  "value": "32px",
   "dart": "FamilychatuiSpacing.unit8x",
   "swift": "FamilychatuiSpacing.unit8x",
   "js": "spacing.unit8x"
  },
  {
+  "path": "spacing/unit/10x",
+  "type": "dimension",
+  "cssVar": "--familychatui-spacing-unit-10x",
+  "value": "40px",
+  "dart": "FamilychatuiSpacing.unit10x",
+  "swift": "FamilychatuiSpacing.unit10x",
+  "js": "spacing.unit10x"
+ },
+ {
+  "path": "spacing/unit/12x",
+  "type": "dimension",
+  "cssVar": "--familychatui-spacing-unit-12x",
+  "value": "48px",
+  "dart": "FamilychatuiSpacing.unit12x",
+  "swift": "FamilychatuiSpacing.unit12x",
+  "js": "spacing.unit12x"
+ },
+ {
+  "path": "spacing/tap/phone",
+  "type": "dimension",
+  "cssVar": "--familychatui-spacing-tap-phone",
+  "value": "44px",
+  "dart": "FamilychatuiSpacing.tapPhone",
+  "swift": "FamilychatuiSpacing.tapPhone",
+  "js": "spacing.tapPhone"
+ },
+ {
+  "path": "spacing/tap/desktop",
+  "type": "dimension",
+  "cssVar": "--familychatui-spacing-tap-desktop",
+  "value": "36px",
+  "dart": "FamilychatuiSpacing.tapDesktop",
+  "swift": "FamilychatuiSpacing.tapDesktop",
+  "js": "spacing.tapDesktop"
+ },
+ {
+  "path": "spacing/layout/header",
+  "type": "dimension",
+  "cssVar": "--familychatui-spacing-layout-header",
+  "value": "56px",
+  "dart": "FamilychatuiSpacing.layoutHeader",
+  "swift": "FamilychatuiSpacing.layoutHeader",
+  "js": "spacing.layoutHeader"
+ },
+ {
+  "path": "spacing/layout/sidebar",
+  "type": "dimension",
+  "cssVar": "--familychatui-spacing-layout-sidebar",
+  "value": "288px",
+  "dart": "FamilychatuiSpacing.layoutSidebar",
+  "swift": "FamilychatuiSpacing.layoutSidebar",
+  "js": "spacing.layoutSidebar"
+ },
+ {
+  "path": "spacing/layout/chat",
+  "type": "dimension",
+  "cssVar": "--familychatui-spacing-layout-chat",
+  "value": "768px",
+  "dart": "FamilychatuiSpacing.layoutChat",
+  "swift": "FamilychatuiSpacing.layoutChat",
+  "js": "spacing.layoutChat"
+ },
+ {
+  "path": "spacing/layout/settings",
+  "type": "dimension",
+  "cssVar": "--familychatui-spacing-layout-settings",
+  "value": "672px",
+  "dart": "FamilychatuiSpacing.layoutSettings",
+  "swift": "FamilychatuiSpacing.layoutSettings",
+  "js": "spacing.layoutSettings"
+ },
+ {
+  "path": "spacing/layout/explore",
+  "type": "dimension",
+  "cssVar": "--familychatui-spacing-layout-explore",
+  "value": "896px",
+  "dart": "FamilychatuiSpacing.layoutExplore",
+  "swift": "FamilychatuiSpacing.layoutExplore",
+  "js": "spacing.layoutExplore"
+ },
+ {
+  "path": "spacing/layout/dialog",
+  "type": "dimension",
+  "cssVar": "--familychatui-spacing-layout-dialog",
+  "value": "448px",
+  "dart": "FamilychatuiSpacing.layoutDialog",
+  "swift": "FamilychatuiSpacing.layoutDialog",
+  "js": "spacing.layoutDialog"
+ },
+ {
+  "path": "radius/tail",
+  "type": "dimension",
+  "cssVar": "--familychatui-radius-tail",
+  "value": "6px",
+  "dart": "FamilychatuiRadius.tail",
+  "swift": "FamilychatuiRadius.tail",
+  "tailwind": "tail",
+  "js": "radius.tail"
+ },
+ {
   "path": "radius/small",
   "type": "dimension",
   "cssVar": "--familychatui-radius-small",
-  "value": "4px",
+  "value": "8px",
   "dart": "FamilychatuiRadius.small",
   "swift": "FamilychatuiRadius.small",
   "tailwind": "small",
@@ -775,81 +1318,81 @@
   "path": "radius/large",
   "type": "dimension",
   "cssVar": "--familychatui-radius-large",
-  "value": "20px",
+  "value": "16px",
   "dart": "FamilychatuiRadius.large",
   "swift": "FamilychatuiRadius.large",
   "tailwind": "large",
   "js": "radius.large"
  },
  {
-  "path": "radius/xlarge",
+  "path": "radius/bubble",
   "type": "dimension",
-  "cssVar": "--familychatui-radius-xlarge",
-  "value": "28px",
-  "dart": "FamilychatuiRadius.xlarge",
-  "swift": "FamilychatuiRadius.xlarge",
-  "tailwind": "xlarge",
-  "js": "radius.xlarge"
+  "cssVar": "--familychatui-radius-bubble",
+  "value": "22px",
+  "dart": "FamilychatuiRadius.bubble",
+  "swift": "FamilychatuiRadius.bubble",
+  "tailwind": "bubble",
+  "js": "radius.bubble"
  },
  {
-  "path": "shadow/icon",
+  "path": "radius/composer",
+  "type": "dimension",
+  "cssVar": "--familychatui-radius-composer",
+  "value": "26px",
+  "dart": "FamilychatuiRadius.composer",
+  "swift": "FamilychatuiRadius.composer",
+  "tailwind": "composer",
+  "js": "radius.composer"
+ },
+ {
+  "path": "radius/full",
+  "type": "dimension",
+  "cssVar": "--familychatui-radius-full",
+  "value": "9999px",
+  "dart": "FamilychatuiRadius.full",
+  "swift": "FamilychatuiRadius.full",
+  "tailwind": "full",
+  "js": "radius.full"
+ },
+ {
+  "path": "shadow/small",
   "type": "shadow",
-  "cssVar": "--familychatui-shadow-icon",
-  "value": "0px 1px 3px 0px #0000001A",
-  "dart": "FamilychatuiShadows.icon",
-  "swift": "FamilychatuiShadows.icon",
-  "tailwind": "icon",
-  "js": "shadows.icon"
+  "cssVar": "--familychatui-shadow-small",
+  "value": "0px 1px 3px 0px #0000001A, 0px 1px 2px -1px #0000001A",
+  "dart": "FamilychatuiShadows.small",
+  "swift": "FamilychatuiShadows.small",
+  "tailwind": "small",
+  "js": "shadows.small"
  },
  {
-  "path": "shadow/dropdown",
+  "path": "shadow/menu",
   "type": "shadow",
-  "cssVar": "--familychatui-shadow-dropdown",
-  "value": "0px 4px 16px 0px #00000014",
-  "dart": "FamilychatuiShadows.dropdown",
-  "swift": "FamilychatuiShadows.dropdown",
-  "tailwind": "dropdown",
-  "js": "shadows.dropdown"
+  "cssVar": "--familychatui-shadow-menu",
+  "value": "0px 10px 15px -3px #0000001A, 0px 4px 6px -4px #0000001A",
+  "dart": "FamilychatuiShadows.menu",
+  "swift": "FamilychatuiShadows.menu",
+  "tailwind": "menu",
+  "js": "shadows.menu"
  },
  {
-  "path": "shadow/card",
+  "path": "shadow/picker",
   "type": "shadow",
-  "cssVar": "--familychatui-shadow-card",
-  "value": "0px 1px 10px 0px #00000014, 0px 4px 24px 0px #0000000F",
-  "dart": "FamilychatuiShadows.card",
-  "swift": "FamilychatuiShadows.card",
-  "tailwind": "card",
-  "js": "shadows.card"
+  "cssVar": "--familychatui-shadow-picker",
+  "value": "0px 20px 25px -5px #0000001A, 0px 8px 10px -6px #0000001A",
+  "dart": "FamilychatuiShadows.picker",
+  "swift": "FamilychatuiShadows.picker",
+  "tailwind": "picker",
+  "js": "shadows.picker"
  },
  {
-  "path": "shadow/nav",
+  "path": "shadow/dialog",
   "type": "shadow",
-  "cssVar": "--familychatui-shadow-nav",
-  "value": "0px -2px 12px 0px #0000001F",
-  "dart": "FamilychatuiShadows.nav",
-  "swift": "FamilychatuiShadows.nav",
-  "tailwind": "nav",
-  "js": "shadows.nav"
- },
- {
-  "path": "shadow/fab",
-  "type": "shadow",
-  "cssVar": "--familychatui-shadow-fab",
-  "value": "0px 4px 12px 0px #00000029",
-  "dart": "FamilychatuiShadows.fab",
-  "swift": "FamilychatuiShadows.fab",
-  "tailwind": "fab",
-  "js": "shadows.fab"
- },
- {
-  "path": "motion/duration/instant",
-  "type": "duration",
-  "cssVar": "--familychatui-motion-duration-instant",
-  "value": "100ms",
-  "dart": "FamilychatuiDurations.instant",
-  "swift": "FamilychatuiDurations.instant",
-  "description": "Press feedback, tiny state changes.",
-  "js": "durations.instant"
+  "cssVar": "--familychatui-shadow-dialog",
+  "value": "0px 25px 50px -12px #00000040",
+  "dart": "FamilychatuiShadows.dialog",
+  "swift": "FamilychatuiShadows.dialog",
+  "tailwind": "dialog",
+  "js": "shadows.dialog"
  },
  {
   "path": "motion/duration/fast",
@@ -858,81 +1401,81 @@
   "value": "150ms",
   "dart": "FamilychatuiDurations.fast",
   "swift": "FamilychatuiDurations.fast",
-  "description": "Hover, focus, exits (toast / modal close).",
+  "description": "Press, hover.",
   "js": "durations.fast"
  },
  {
-  "path": "motion/duration/toggle",
+  "path": "motion/duration/panel",
   "type": "duration",
-  "cssVar": "--familychatui-motion-duration-toggle",
+  "cssVar": "--familychatui-motion-duration-panel",
   "value": "200ms",
-  "dart": "FamilychatuiDurations.toggle",
-  "swift": "FamilychatuiDurations.toggle",
-  "description": "Checkbox, radio and switch changing value (Flutter's 200 ms).",
-  "js": "durations.toggle"
+  "dart": "FamilychatuiDurations.panel",
+  "swift": "FamilychatuiDurations.panel",
+  "description": "Sidebar, drawer, switch.",
+  "js": "durations.panel"
  },
  {
-  "path": "motion/duration/normal",
+  "path": "motion/duration/shake",
   "type": "duration",
-  "cssVar": "--familychatui-motion-duration-normal",
-  "value": "250ms",
-  "dart": "FamilychatuiDurations.normal",
-  "swift": "FamilychatuiDurations.normal",
-  "description": "Page transitions, modal and toast enter, expand.",
-  "js": "durations.normal"
+  "cssVar": "--familychatui-motion-duration-shake",
+  "value": "450ms",
+  "dart": "FamilychatuiDurations.shake",
+  "swift": "FamilychatuiDurations.shake",
+  "description": "Wrong PIN.",
+  "js": "durations.shake"
  },
  {
-  "path": "motion/duration/slow",
+  "path": "motion/duration/spin",
   "type": "duration",
-  "cssVar": "--familychatui-motion-duration-slow",
-  "value": "400ms",
-  "dart": "FamilychatuiDurations.slow",
-  "swift": "FamilychatuiDurations.slow",
-  "description": "Large surfaces (sheets, full-screen overlays).",
-  "js": "durations.slow"
+  "cssVar": "--familychatui-motion-duration-spin",
+  "value": "1000ms",
+  "dart": "FamilychatuiDurations.spin",
+  "swift": "FamilychatuiDurations.spin",
+  "description": "One turn of a spinner; one blink of the caret.",
+  "js": "durations.spin"
  },
  {
-  "path": "motion/duration/loop",
+  "path": "motion/duration/typing",
   "type": "duration",
-  "cssVar": "--familychatui-motion-duration-loop",
-  "value": "800ms",
-  "dart": "FamilychatuiDurations.loop",
-  "swift": "FamilychatuiDurations.loop",
-  "description": "One turn of a spinner.",
-  "js": "durations.loop"
+  "cssVar": "--familychatui-motion-duration-typing",
+  "value": "1200ms",
+  "dart": "FamilychatuiDurations.typing",
+  "swift": "FamilychatuiDurations.typing",
+  "description": "One wave of the typing dots.",
+  "js": "durations.typing"
  },
  {
   "path": "motion/easing/standard",
   "type": "cubicBezier",
   "cssVar": "--familychatui-motion-easing-standard",
-  "value": "cubic-bezier(0.2, 0, 0, 1)",
+  "value": "cubic-bezier(0.4, 0, 0.2, 1)",
   "dart": "FamilychatuiCurves.standard",
   "swift": "FamilychatuiCurves.standard",
   "tailwind": "ease-standard",
-  "description": "Elements that change in place (hover, focus, press).",
+  "description": "Changes in place.",
   "js": "easings.standard"
  },
  {
-  "path": "motion/easing/enter",
+  "path": "motion/easing/out",
   "type": "cubicBezier",
-  "cssVar": "--familychatui-motion-easing-enter",
-  "value": "cubic-bezier(0.05, 0.7, 0.1, 1)",
-  "dart": "FamilychatuiCurves.enter",
-  "swift": "FamilychatuiCurves.enter",
-  "tailwind": "ease-enter",
-  "description": "Elements entering the screen (emphasized decelerate).",
-  "js": "easings.enter"
+  "cssVar": "--familychatui-motion-easing-out",
+  "value": "cubic-bezier(0, 0, 0.2, 1)",
+  "dart": "FamilychatuiCurves.out",
+  "swift": "FamilychatuiCurves.out",
+  "tailwind": "ease-out",
+  "description": "Panels sliding in.",
+  "js": "easings.out"
  },
  {
-  "path": "motion/easing/exit",
+  "path": "motion/easing/inOut",
   "type": "cubicBezier",
-  "cssVar": "--familychatui-motion-easing-exit",
-  "value": "cubic-bezier(0.3, 0, 0.8, 0.15)",
-  "dart": "FamilychatuiCurves.exit",
-  "swift": "FamilychatuiCurves.exit",
-  "tailwind": "ease-exit",
-  "description": "Elements leaving the screen (emphasized accelerate).",
-  "js": "easings.exit"
+  "cssVar": "--familychatui-motion-easing-in-out",
+  "value": "cubic-bezier(0.42, 0, 0.58, 1)",
+  "dart": "FamilychatuiCurves.inOut",
+  "swift": "FamilychatuiCurves.inOut",
+  "tailwind": "ease-in-out",
+  "description": "Typing dots, shake.",
+  "js": "easings.inOut"
  },
  {
   "path": "motion/easing/linear",
@@ -942,80 +1485,44 @@
   "dart": "FamilychatuiCurves.linear",
   "swift": "FamilychatuiCurves.linear",
   "tailwind": "ease-linear",
-  "description": "Loops (spinners, progress).",
+  "description": "Spinners.",
   "js": "easings.linear"
  },
  {
-  "path": "motion/transition/ripple",
+  "path": "motion/transition/press",
   "type": "transition",
-  "js": "motion.ripple",
-  "cssVar": "--familychatui-motion-transition-ripple",
-  "value": {
-   "duration": "400ms",
-   "easing": "cubic-bezier(0.2, 0, 0, 1)",
-   "delay": "0ms",
-   "durationToken": "motion/duration/slow",
-   "easingToken": "motion/easing/standard"
-  },
-  "dart": "FamilychatuiMotion.ripple",
-  "swift": "FamilychatuiMotion.ripple",
-  "tailwind": "duration-[400ms] ease-standard",
-  "description": "Touch ripple: a circle grows from the touch point to cover the button / card / row and fades (Material ink). Flutter: InkWell / InkRipple (default splash).",
-  "use": "tap on a button, card, row"
- },
- {
-  "path": "motion/transition/state",
-  "type": "transition",
-  "js": "motion.state",
-  "cssVar": "--familychatui-motion-transition-state",
+  "js": "motion.press",
+  "cssVar": "--familychatui-motion-transition-press",
   "value": {
    "duration": "150ms",
-   "easing": "cubic-bezier(0.2, 0, 0, 1)",
+   "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
    "delay": "0ms",
    "durationToken": "motion/duration/fast",
    "easingToken": "motion/easing/standard"
   },
-  "dart": "FamilychatuiMotion.state",
-  "swift": "FamilychatuiMotion.state",
+  "dart": "FamilychatuiMotion.press",
+  "swift": "FamilychatuiMotion.press",
   "tailwind": "duration-[150ms] ease-standard",
-  "description": "State layer: the pressed (10%) or hovered (6%) overlay on buttons, cards and rows fades in and out. Flutter: InkWell highlightColor / overlayColor.",
+  "description": "Buttons shrink to 97% while pressed; background and text colour ease on hover.",
   "use": "press, hover"
  },
  {
-  "path": "motion/transition/focus",
+  "path": "motion/transition/panel",
   "type": "transition",
-  "js": "motion.focus",
-  "cssVar": "--familychatui-motion-transition-focus",
+  "js": "motion.panel",
+  "cssVar": "--familychatui-motion-transition-panel",
   "value": {
-   "duration": "150ms",
-   "easing": "cubic-bezier(0.2, 0, 0, 1)",
+   "duration": "200ms",
+   "easing": "cubic-bezier(0, 0, 0.2, 1)",
    "delay": "0ms",
-   "durationToken": "motion/duration/fast",
-   "easingToken": "motion/easing/standard"
+   "durationToken": "motion/duration/panel",
+   "easingToken": "motion/easing/out"
   },
-  "dart": "FamilychatuiMotion.focus",
-  "swift": "FamilychatuiMotion.focus",
-  "tailwind": "duration-[150ms] ease-standard",
-  "description": "Input field: outline and label colour ease between enabled, focused and error; the dropdown caret turns when the list opens. Flutter: InputDecorator (animates by itself, 167 ms).",
-  "use": "field focus, error"
- },
- {
-  "path": "motion/transition/fieldMessage",
-  "type": "transition",
-  "js": "motion.fieldMessage",
-  "cssVar": "--familychatui-motion-transition-field-message",
-  "value": {
-   "duration": "150ms",
-   "easing": "cubic-bezier(0.2, 0, 0, 1)",
-   "delay": "0ms",
-   "durationToken": "motion/duration/fast",
-   "easingToken": "motion/easing/standard"
-  },
-  "dart": "FamilychatuiMotion.fieldMessage",
-  "swift": "FamilychatuiMotion.fieldMessage",
-  "tailwind": "duration-[150ms] ease-standard",
-  "description": "Error or helper text under a field fades in and slides down 4px. Flutter: InputDecorator error text (fade + slide).",
-  "use": "validation message"
+  "dart": "FamilychatuiMotion.panel",
+  "swift": "FamilychatuiMotion.panel",
+  "tailwind": "duration-[200ms] ease-out",
+  "description": "The sidebar closes to zero width; the phone drawer slides in from the left while the overlay fades.",
+  "use": "sidebar, drawer"
  },
  {
   "path": "motion/transition/toggle",
@@ -1024,178 +1531,34 @@
   "cssVar": "--familychatui-motion-transition-toggle",
   "value": {
    "duration": "200ms",
-   "easing": "cubic-bezier(0.2, 0, 0, 1)",
+   "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
    "delay": "0ms",
-   "durationToken": "motion/duration/toggle",
+   "durationToken": "motion/duration/panel",
    "easingToken": "motion/easing/standard"
   },
   "dart": "FamilychatuiMotion.toggle",
   "swift": "FamilychatuiMotion.toggle",
   "tailwind": "duration-[200ms] ease-standard",
-  "description": "Checkbox: the check mark draws; radio: the dot scales in; switch: the thumb slides and the track changes colour. Flutter: Checkbox / Radio / Switch (200 ms).",
-  "use": "checkbox, radio, switch"
+  "description": "The switch thumb slides and the track changes colour.",
+  "use": "switch"
  },
  {
-  "path": "motion/transition/modalEnter",
+  "path": "motion/transition/shake",
   "type": "transition",
-  "js": "motion.modalEnter",
-  "cssVar": "--familychatui-motion-transition-modal-enter",
+  "js": "motion.shake",
+  "cssVar": "--familychatui-motion-transition-shake",
   "value": {
-   "duration": "250ms",
-   "easing": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+   "duration": "450ms",
+   "easing": "cubic-bezier(0.42, 0, 0.58, 1)",
    "delay": "0ms",
-   "durationToken": "motion/duration/normal",
-   "easingToken": "motion/easing/enter"
+   "durationToken": "motion/duration/shake",
+   "easingToken": "motion/easing/inOut"
   },
-  "dart": "FamilychatuiMotion.modalEnter",
-  "swift": "FamilychatuiMotion.modalEnter",
-  "tailwind": "duration-[250ms] ease-enter",
-  "description": "Dialog: the backdrop fades in, the dialog scales from 96% and fades in. Flutter: showDialog with transitionDuration + ScaleTransition / FadeTransition.",
-  "use": "modal open"
- },
- {
-  "path": "motion/transition/modalExit",
-  "type": "transition",
-  "js": "motion.modalExit",
-  "cssVar": "--familychatui-motion-transition-modal-exit",
-  "value": {
-   "duration": "150ms",
-   "easing": "cubic-bezier(0.3, 0, 0.8, 0.15)",
-   "delay": "0ms",
-   "durationToken": "motion/duration/fast",
-   "easingToken": "motion/easing/exit"
-  },
-  "dart": "FamilychatuiMotion.modalExit",
-  "swift": "FamilychatuiMotion.modalExit",
-  "tailwind": "duration-[150ms] ease-exit",
-  "description": "Dialog closing: fades out.",
-  "use": "modal close"
- },
- {
-  "path": "motion/transition/sheetEnter",
-  "type": "transition",
-  "js": "motion.sheetEnter",
-  "cssVar": "--familychatui-motion-transition-sheet-enter",
-  "value": {
-   "duration": "250ms",
-   "easing": "cubic-bezier(0.05, 0.7, 0.1, 1)",
-   "delay": "0ms",
-   "durationToken": "motion/duration/normal",
-   "easingToken": "motion/easing/enter"
-  },
-  "dart": "FamilychatuiMotion.sheetEnter",
-  "swift": "FamilychatuiMotion.sheetEnter",
-  "tailwind": "duration-[250ms] ease-enter",
-  "description": "Bottom sheet: slides up from the bottom edge while the scrim fades in. Flutter: showModalBottomSheet (default sheet animation).",
-  "use": "bottom sheet open"
- },
- {
-  "path": "motion/transition/sheetExit",
-  "type": "transition",
-  "js": "motion.sheetExit",
-  "cssVar": "--familychatui-motion-transition-sheet-exit",
-  "value": {
-   "duration": "150ms",
-   "easing": "cubic-bezier(0.3, 0, 0.8, 0.15)",
-   "delay": "0ms",
-   "durationToken": "motion/duration/fast",
-   "easingToken": "motion/easing/exit"
-  },
-  "dart": "FamilychatuiMotion.sheetExit",
-  "swift": "FamilychatuiMotion.sheetExit",
-  "tailwind": "duration-[150ms] ease-exit",
-  "description": "Bottom sheet closing: slides down and the scrim fades out.",
-  "use": "bottom sheet close"
- },
- {
-  "path": "motion/transition/drawerEnter",
-  "type": "transition",
-  "js": "motion.drawerEnter",
-  "cssVar": "--familychatui-motion-transition-drawer-enter",
-  "value": {
-   "duration": "250ms",
-   "easing": "cubic-bezier(0.05, 0.7, 0.1, 1)",
-   "delay": "0ms",
-   "durationToken": "motion/duration/normal",
-   "easingToken": "motion/easing/enter"
-  },
-  "dart": "FamilychatuiMotion.drawerEnter",
-  "swift": "FamilychatuiMotion.drawerEnter",
-  "tailwind": "duration-[250ms] ease-enter",
-  "description": "App menu: slides in from the left edge while the scrim fades in. Flutter: Scaffold.drawer / showGeneralDialog with a SlideTransition.",
-  "use": "app menu open"
- },
- {
-  "path": "motion/transition/drawerExit",
-  "type": "transition",
-  "js": "motion.drawerExit",
-  "cssVar": "--familychatui-motion-transition-drawer-exit",
-  "value": {
-   "duration": "150ms",
-   "easing": "cubic-bezier(0.3, 0, 0.8, 0.15)",
-   "delay": "0ms",
-   "durationToken": "motion/duration/fast",
-   "easingToken": "motion/easing/exit"
-  },
-  "dart": "FamilychatuiMotion.drawerExit",
-  "swift": "FamilychatuiMotion.drawerExit",
-  "tailwind": "duration-[150ms] ease-exit",
-  "description": "App menu closing: slides out to the left and the scrim fades out.",
-  "use": "app menu close"
- },
- {
-  "path": "motion/transition/toastEnter",
-  "type": "transition",
-  "js": "motion.toastEnter",
-  "cssVar": "--familychatui-motion-transition-toast-enter",
-  "value": {
-   "duration": "250ms",
-   "easing": "cubic-bezier(0.05, 0.7, 0.1, 1)",
-   "delay": "0ms",
-   "durationToken": "motion/duration/normal",
-   "easingToken": "motion/easing/enter"
-  },
-  "dart": "FamilychatuiMotion.toastEnter",
-  "swift": "FamilychatuiMotion.toastEnter",
-  "tailwind": "duration-[250ms] ease-enter",
-  "description": "Toast: slides down 8px and fades in. Flutter: SnackBar / custom overlay with SlideTransition.",
-  "use": "toast show"
- },
- {
-  "path": "motion/transition/toastExit",
-  "type": "transition",
-  "js": "motion.toastExit",
-  "cssVar": "--familychatui-motion-transition-toast-exit",
-  "value": {
-   "duration": "150ms",
-   "easing": "cubic-bezier(0.3, 0, 0.8, 0.15)",
-   "delay": "0ms",
-   "durationToken": "motion/duration/fast",
-   "easingToken": "motion/easing/exit"
-  },
-  "dart": "FamilychatuiMotion.toastExit",
-  "swift": "FamilychatuiMotion.toastExit",
-  "tailwind": "duration-[150ms] ease-exit",
-  "description": "Toast leaving: fades out.",
-  "use": "toast hide"
- },
- {
-  "path": "motion/transition/expand",
-  "type": "transition",
-  "js": "motion.expand",
-  "cssVar": "--familychatui-motion-transition-expand",
-  "value": {
-   "duration": "250ms",
-   "easing": "cubic-bezier(0.05, 0.7, 0.1, 1)",
-   "delay": "0ms",
-   "durationToken": "motion/duration/normal",
-   "easingToken": "motion/easing/enter"
-  },
-  "dart": "FamilychatuiMotion.expand",
-  "swift": "FamilychatuiMotion.expand",
-  "tailwind": "duration-[250ms] ease-enter",
-  "description": "Content revealed by expanding (accordion rows, sections): fades in and slides down 4px. Flutter: AnimatedSize + FadeTransition.",
-  "use": "expand row"
+  "dart": "FamilychatuiMotion.shake",
+  "swift": "FamilychatuiMotion.shake",
+  "tailwind": "duration-[450ms] ease-in-out",
+  "description": "The four PIN dots shake sideways after a wrong PIN.",
+  "use": "wrong PIN"
  },
  {
   "path": "motion/transition/spin",
@@ -1203,16 +1566,34 @@
   "js": "motion.spin",
   "cssVar": "--familychatui-motion-transition-spin",
   "value": {
-   "duration": "800ms",
+   "duration": "1000ms",
    "easing": "cubic-bezier(0, 0, 1, 1)",
    "delay": "0ms",
-   "durationToken": "motion/duration/loop",
+   "durationToken": "motion/duration/spin",
    "easingToken": "motion/easing/linear"
   },
   "dart": "FamilychatuiMotion.spin",
   "swift": "FamilychatuiMotion.spin",
-  "tailwind": "duration-[800ms] ease-linear",
-  "description": "Loading spinner: one turn per loop, repeated. Flutter: RotationTransition with a repeating AnimationController.",
+  "tailwind": "duration-[1000ms] ease-linear",
+  "description": "Spinner: 2px ring, accent at the top.",
   "use": "loading"
+ },
+ {
+  "path": "motion/transition/typing",
+  "type": "transition",
+  "js": "motion.typing",
+  "cssVar": "--familychatui-motion-transition-typing",
+  "value": {
+   "duration": "1200ms",
+   "easing": "cubic-bezier(0.42, 0, 0.58, 1)",
+   "delay": "0ms",
+   "durationToken": "motion/duration/typing",
+   "easingToken": "motion/easing/inOut"
+  },
+  "dart": "FamilychatuiMotion.typing",
+  "swift": "FamilychatuiMotion.typing",
+  "tailwind": "duration-[1200ms] ease-in-out",
+  "description": "Three dots rise in turn (0, 150, 300 ms) until the first words arrive.",
+  "use": "reply is being written"
  }
 ]
